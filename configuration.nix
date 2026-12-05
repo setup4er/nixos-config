@@ -46,10 +46,7 @@
   # };
 
   # Enable the X11 windowing system.
-  # services.xserver.enable = true;
-
-
-  
+  # services.xserver.enable = true;  
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -94,6 +91,10 @@
 	tree-sitter
   ];
 
+    # Default redactor system variable
+    environment.variables.EDITOR = "nvim";
+    environment.variables.VISUAL = "nvim";
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -127,11 +128,11 @@
   };
 
   programs.bash.shellAliases = {
-	rebuild = "sudo nixos-rebuild switch";
+	rebuild = "sudo cp ~/nixos-config/configuration.nix /etc/nixos && sudo nixos-rebuild switch";
 	update = "sudo nixos-rebuild switch --upgrade";
 	la = "ls -a";
 	cls = "clear";
-	conf = "sudo nvim /etc/nixos/configuration.nix";
+	conf = "nvim ~/nixos-config/configuration.nix";
   };
   # List services that you want to enable:
 
@@ -139,7 +140,7 @@
   # services.openssh.enable = true;
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
