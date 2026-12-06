@@ -3,7 +3,7 @@
 
 ## Install
 
-Installing in home directory in folder 
+Cloning in home directory in folder and write **rebuild** 
 ```
 ~/nixos-config
 ```
