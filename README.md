@@ -9,8 +9,12 @@
 ```
 2) Write command in console:
 ```bash
-rebuild
+user@user:~ $ rebuild
 ```
+3) Restart a system:
+```bash
+user@user:~ $ reboot
+``` 
 
 ---
 
