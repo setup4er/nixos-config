@@ -69,10 +69,11 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ivan-thecat = {
      isNormalUser = true;
-     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
-       tree
-	networkmanager
+        tree
+        kitty
+        networkmanager
      ];
    };
 
@@ -90,6 +91,12 @@
 	gcc
 	tree-sitter
   ];
+
+    # Conmpability layer to run standard unpached Linux binaries (Python C-extensions)
+    programs.nix-ld.enable = true;
+
+    # Graphical shell 
+    programs.hyprland.enable = true;
 
     # Default redactor system variable
     environment.variables.EDITOR = "nvim";
