@@ -23,6 +23,8 @@ require("lazy").setup({
 		--import your plugins
 		{ import = "plugins" },
 	},
+	
+	lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
 
 	install = { colorscheme = { "habamax" } },
 	checker = {enabled = true},
