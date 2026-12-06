@@ -35,3 +35,4 @@ reboot
 | **rebuild** | Fast rebuild configuration (copy configuration.nix from ~/nixos-config) |
 | **upgrade** | Fast upgrade components of system | 
 | **cls** | Fast clear console |
+| **conf** | Open **HOME** configuration file in **neovim** redactor |
