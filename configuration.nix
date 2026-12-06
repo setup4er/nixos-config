@@ -131,17 +131,17 @@
   };
 
   programs.bash.shellAliases = {
-	rebuild = ''sudo nixos-rebuild switch --impure --flake $HOME/nixos-config#nixos'';
-	build = ''sudo nixos-rebuild build -impure --flake $HOME/nixos-config#nixos'';
-    update = ''sudo nix flake update "$HOME/nixos-config" && sudo nixos-rebuild switch --flake $HOME/nixos-config#nixos'';
+	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
+	build = ''sudo nixos-rebuild build --flake path:/etc/nixos#nixos'';
+    update = ''sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	
     rollback = "sudo nixos-rebuild switch --rollback";
 
     la = "ls -a";
 	cls = "clear";
 	
-    conf = "nvim ~/nixos-config/configuration.nix";
-    flake = "nvim ~/nixos-config/flake.nix";
+    conf = "sudoedit /etc/nixos/configuration.nix";
+    flake = "sudoedit /etc/nixos/flake.nix";
   };
   # List services that you want to enable:
 

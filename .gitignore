@@ -21,3 +21,6 @@ result-*
 secrets.local/
 secrets.local.nix
 *secret
+
+
+hardware-configuration.nix
