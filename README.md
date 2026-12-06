@@ -12,6 +12,8 @@ Installing in home directory in folder
 
 ## Configuration
 
+| Parameter | Value |
+| --- | --- |
 | **Graphical interface** | Hyperland |
 | **Boot** | GRUB2 |
 | **Max gen** | 5 Generations |
@@ -20,7 +22,8 @@ Installing in home directory in folder
 ---
 
 ## System aliases
-
+| Alias | Description |
+| --- | --- |
 | **rebuild** | Fast rebuild configuration (copy configuration.nix from ~/nixos-config) |
 | **upgrade** | Fast upgrade components of system | 
 | **cls** | Fast clear console |
