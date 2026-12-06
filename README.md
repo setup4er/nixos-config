@@ -53,7 +53,9 @@ reboot
 ## System aliases
 | Alias | Description |
 | --- | --- |
-| **rebuild** | Fast rebuild configuration |
-| **upgrade** | Fast upgrade components of system | 
+| **rebuild** | Rebuild and switch to the new system configuration |
+| **upgrade** | Update flake inputs and rebuild the system |
+| **build** | Test build the system configuration without switching |
 | **cls** | Fast clear console |
-| **conf** | Open configuration file in **neovim** sudo redactor |
+| **flake** | Open `flake.nix` in **neovim** with sudo |
+| **conf** | Open `configuration.nix` file in **neovim** with sudo |
