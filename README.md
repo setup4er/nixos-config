@@ -3,9 +3,13 @@
 
 ## Install
 
-Cloning in home directory in folder and write **rebuild** 
+1) Clone in home directory in folder:
 ```
 ~/nixos-config
+```
+2) Write command in console:
+```bash
+rebuild
 ```
 
 ---
