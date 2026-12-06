@@ -5,6 +5,8 @@
 	home.homeDirectory = "/home/${userName}";
 	home.stateVersion = "26.05";
 
+        # Neovim configuration
+
 	programs.neovim = {
 		enable = true;
 		defaultEditor = true;
@@ -24,6 +26,12 @@
 		recursive = true;
 	};
 
+        # Hyprland configuration
+    wayland.windowManager.hyprland = {
+        enable = true;
+        extraConfig = builtins.readFile ./hypr/hyprland.conf;
+    };
+    
 	programs.home-manager.enable = true;
 }
     
