@@ -1,23 +1,41 @@
 # NIXOS CONFIGURATION
 
 
-## Install
-0) After generated hardware-config.lua need delete default /etc/nixos/configuration.lua.
+## Install (CLEAR SYSTEM)
+0) After generated **hardware-configuration.nix** you need delete default **mnt/etc/nixos/configuration.nix**.
 
-1) Clone repository in system directory in folder:
+1) Clone files repository in system directory in folder:
 ```
 /etc/nixos
 ```
-Should be
-2) Write command in console:
+2) Configure file **configuration.nix**.
+
+3) Write command in console:
 ```bash
-sudo nixos-rebuild --flake /etc/nixos#nixos
+sudo nixos-install --flake path:/mnt/etc/nixos#nixos
 ```
-3) Restart a system:
+4) Restart a system:
 ```bash
 reboot
 ``` 
-]
+---
+
+## Install
+
+1) Clone files repository in system directory in folder:
+```
+/etc/nixos
+```
+2) Configure file **configuration.nix**.
+
+3) Write command in console:
+```bash
+sudo nixos-rebuild switch --flake path:/etc/nixos#nixos
+```
+4) Restart a system:
+```bash
+reboot
+``` 
 
 ---
 
@@ -25,7 +43,7 @@ reboot
 
 | Parameter | Value |
 | --- | --- |
-| **Graphical interface** | Hyperland |
+| **Graphical interface** | Hyprland |
 | **Boot** | GRUB2 |
 | **Max gen** | 5 Generations |
 | **Default redactor** | NEOVIM |
@@ -35,7 +53,7 @@ reboot
 ## System aliases
 | Alias | Description |
 | --- | --- |
-| **rebuild** | Fast rebuild configuration (copy configuration.nix from ~/nixos-config) |
+| **rebuild** | Fast rebuild configuration |
 | **upgrade** | Fast upgrade components of system | 
 | **cls** | Fast clear console |
-| **conf** | Open **HOME** configuration file in **neovim** redactor |
+| **conf** | Open configuration file in **neovim** sudo redactor |
