@@ -4,9 +4,9 @@
 ## Install (CLEAR SYSTEM)
 0) After generated **hardware-configuration.nix** you need delete default **mnt/etc/nixos/configuration.nix**.
 
-1) Clone files repository in system directory in folder:
+1) Clone files repository in mount system directory in folder:
 ```
-/etc/nixos
+/mnt/etc/nixos
 ```
 2) Configure file **configuration.nix**.
 
