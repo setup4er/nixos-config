@@ -39,7 +39,7 @@ reboot
 
 ---
 
-## Finnaly install
+## Finally install
 
 1) Set password your user with `passwd`.
 2) Use comfortable !:)
@@ -56,7 +56,15 @@ reboot
 
 - In system using **Home Manager**. All configs located in `/etc/nixos`.
 
-- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer config folders in home directory.
+- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer some config folders in home directory.
+
+### Config system:
+| Program | Place config |
+| --- | --- |
+| **Hyprland** | `/etc/nixos/hypr` |
+| **NeoVim** | `/etc/nixos/nvim` |
+| **Kitty** | `/etc/nixos/home.nix` (via config HomeManager) |
+
 
 ---
 
