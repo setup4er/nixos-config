@@ -1,14 +1,6 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, hostName, userName, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = false;
@@ -23,7 +15,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
   
 
-  #networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = hostName; # Define your hostname.
+
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
@@ -67,7 +60,7 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.ivan-thecat = {
+  users.users.${userName} = {
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
@@ -138,11 +131,17 @@
   };
 
   programs.bash.shellAliases = {
-	rebuild = "sudo cp ~/nixos-config/configuration.nix /etc/nixos && sudo nixos-rebuild switch";
-	update = "sudo nixos-rebuild switch --upgrade";
-	la = "ls -a";
+	rebuild = ''sudo nixos-rebuild switch --impure --flake $HOME/nixos-config#nixos'';
+	build = ''sudo nixos-rebuild build -impure --flake $HOME/nixos-config#nixos'';
+    update = ''sudo nix flake update "$HOME/nixos-config" && sudo nixos-rebuild switch --flake $HOME/nixos-config#nixos'';
+	
+    rollback = "sudo nixos-rebuild switch --rollback";
+
+    la = "ls -a";
 	cls = "clear";
-	conf = "nvim ~/nixos-config/configuration.nix";
+	
+    conf = "nvim ~/nixos-config/configuration.nix";
+    flake = "nvim ~/nixos-config/flake.nix";
   };
   # List services that you want to enable:
 
