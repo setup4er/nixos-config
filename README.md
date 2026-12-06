@@ -8,7 +8,7 @@
 ```
 /mnt/etc/nixos
 ```
-2) Configure file `configuration.nix`.
+2) Configure file `flake.nix` to set user/host name.
 
 3) Write command in console:
 ```bash
@@ -26,7 +26,7 @@ reboot
 ```
 /etc/nixos
 ```
-2) Configure file `configuration.nix`.
+2) Configure file `flake.nix` to set user/host name.
 
 3) Write command in console:
 ```bash
