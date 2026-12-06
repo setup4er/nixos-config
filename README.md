@@ -1,6 +1,5 @@
 # NIXOS CONFIGURATION
 
----
 
 ## Install
 
@@ -13,17 +12,15 @@ Installing in home directory in folder
 
 ## Configuration
 
-Graphical interface - Hyperland.
-Boot: GRUB2.
-Max gen: 5.
-Default redactor: NEOVIM.
+| **Graphical interface** | Hyperland |
+| **Boot** | GRUB2 |
+| **Max gen** | 5 Generations |
+| **Default redactor** | NEOVIM |
 
 ---
 
 ## System aliases
 
-```bash
-rebuild - Fast rebuild configuration (copy configuration.nix from ~/nixos-config)
-upgrade - Fast upgrade components of system
-cls - Fast clear console
-```
+| **rebuild** | Fast rebuild configuration (copy configuration.nix from ~/nixos-config) |
+| **upgrade** | Fast upgrade components of system | 
+| **cls** | Fast clear console |
