@@ -69,6 +69,9 @@ reboot
 ---
 
 ## System aliases
+
+System aliases locating in `configuration.nix`. They are need for shortcut some commands.
+
 | Alias | Description |
 | --- | --- |
 | **rebuild** | Rebuild and switch to the new system configuration |
