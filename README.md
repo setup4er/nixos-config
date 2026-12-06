@@ -2,19 +2,22 @@
 
 
 ## Install
+0) After generated hardware-config.lua need delete default /etc/nixos/configuration.lua.
 
-1) Clone in home directory in folder:
+1) Clone repository in system directory in folder:
 ```
-~/nixos-config
+/etc/nixos
 ```
+Should be
 2) Write command in console:
 ```bash
-rebuild
+sudo nixos-rebuild --flake /etc/nixos#nixos
 ```
 3) Restart a system:
 ```bash
 reboot
 ``` 
+]
 
 ---
 
