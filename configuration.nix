@@ -92,6 +92,9 @@
 	tree-sitter
   ];
 
+    # Flakes setup
+    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
     # Conmpability layer to run standard unpached Linux binaries (Python C-extensions)
     programs.nix-ld.enable = true;
 
