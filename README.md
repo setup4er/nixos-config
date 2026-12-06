@@ -54,6 +54,10 @@ reboot
 | **Max gen** | 5 Generations |
 | **Default redactor** | NEOVIM |
 
+- In system using **Home Manager**. All configs located in `/etc/nixos`.
+
+- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer config folders in home directory.
+
 ---
 
 ## System aliases
@@ -63,5 +67,6 @@ reboot
 | **upgrade** | Update flake inputs and rebuild the system |
 | **build** | Test build the system configuration without switching |
 | **cls** | Fast clear console |
-| **flake** | Open `flake.nix` in **neovim** with sudo |
-| **conf** | Open `configuration.nix` file in **neovim** with sudo |
+| **flake** | Open `flake.nix` via **neovim** with sudo |
+| **conf** | Open `configuration.nix` file via **neovim** with sudo |
+| **home** | Open `home.nix` file via **neovim** with sudo |
