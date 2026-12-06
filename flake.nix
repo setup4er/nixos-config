@@ -1,20 +1,39 @@
-
 {
-    inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    };
+	inputs = {
+        	nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+		home-manager = {
+			url = "github:nix-community/home-manager/release-26.05";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+	};
 
-    outputs = { self, nixpkgs, ... }@inputs: {
-                nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+	outputs = { self, nixpkgs, home-manager, ... }@inputs: 
+		
+                    # Dont forget set paswword with passwd
+		let
+			userName = "ivan-thecat"; 	# Write your userName
+			hostName = "nixos";		# Write your hostName
+		in
+	{
+                nixosConfigurations.nixos = nixpkgs.lib.nixosSystem 
+		{
                 system = "x86_64-linux";
-                specialArgs = { 
-                    hostName = "nixos";
-                    userName = "ivan-thecat";
-                    };
-                modules = [
-                    ./configuration.nix
-                    ./hardware-configuration.nix
-                ];
+                specialArgs = { inherit hostName userName; };
+                modules = 
+		[
+			./configuration.nix
+			./hardware-configuration.nix
+                	home-manager.nixosModules.default
+			{
+				home-manager = 
+				{
+					useGlobalPkgs = true;
+					useUserPackages = true;
+					extraSpecialArgs = { inherit inputs userName; };
+					users.${userName} = ./home.nix;
+				};
+			}
+		];
                 };
-            };
+         };
 }

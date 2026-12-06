@@ -20,7 +20,7 @@ reboot
 ``` 
 ---
 
-## Install
+## Install (INSTALLED SYSTEM)
 
 1) Clone files repository in system directory in folder:
 ```
@@ -37,6 +37,12 @@ sudo nixos-rebuild switch --flake path:/etc/nixos#nixos
 reboot
 ``` 
 
+---
+
+## Finnaly install
+
+1) Set password your user with `passwd`.
+2) Use comfortable !:)
 ---
 
 ## Configuration

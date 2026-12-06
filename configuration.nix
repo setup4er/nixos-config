@@ -59,7 +59,6 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${userName} = {
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
@@ -133,16 +132,17 @@
   programs.bash.shellAliases = {
 	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	build = ''sudo nixos-rebuild build --flake path:/etc/nixos#nixos'';
-    update = ''sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
+	update = ''sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	
-    rollback = "sudo nixos-rebuild switch --rollback";
+	rollback = "sudo nixos-rebuild switch --rollback";
 
-    la = "ls -a";
+	la = "ls -a";
 	cls = "clear";
 	
-    conf = "sudoedit /etc/nixos/configuration.nix";
-    flake = "sudoedit /etc/nixos/flake.nix";
-  };
+	conf = "sudoedit /etc/nixos/configuration.nix";
+	flake = "sudoedit /etc/nixos/flake.nix";
+	home = "sudoedit /etc/nixos/home.nix";
+};
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
