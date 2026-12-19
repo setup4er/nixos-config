@@ -166,6 +166,12 @@ hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "
 hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
+-- workspaces
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slide" })
+
+
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
@@ -277,14 +283,19 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
--- Switch workspaces with mainMod + [0-9]
 -- Switch workspace with Ctrl + Alt + [arrows]
+hl.bind("CTRL + " .. mainMod .. " + left", hl.dsp.exec_cmd([[sh -c 'cur=$(hyprctl activeworkspace -j | grep -o "\"id\": [0-9]*" | head -n1 | grep -o "[0-9]*"); [ "$cur" -gt 1 ] && hyprctl dispatch "hl.dsp.focus({ workspace = $((cur - 1)) })"']]))
+hl.bind("CTRL + " .. mainMod .. " + right", hl.dsp.exec_cmd([[sh -c 'info=$(hyprctl activeworkspace -j); cur=$(echo "$info" | grep -o "\"id\": [0-9]*" | head -n1 | grep -o "[0-9]*"); wins=$(echo "$info" | grep -o "\"windows\": [0-9]*" | head -n1 | grep -o "[0-9]*"); next=$((cur + 1)); exists=$(hyprctl workspaces -j | grep -c "\"id\": $next,"); if [ "$cur" -lt 10 ] && { [ "$wins" -gt 0 ] || [ "$exists" -gt 0 ]; }; then hyprctl dispatch "hl.dsp.focus({ workspace = $next })"; fi']]))
 
+-- Clipboard picture
+hl.bind(mainMod .. " + SHIFT + S", function()
+    hl.exec_cmd('grim -g "$(slurp)" - | wl-copy')
+end)
 
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+--hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+--hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
