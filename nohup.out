@@ -1,3 +1,48 @@
 Opening in existing browser session.
 [1:1:0100/000000.379332:ERROR:content/zygote/zygote_main_linux.cc:197] Failed sending zygote boot message: Broken pipe (32)
 [88988:88988:0100/000000.381472:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+[94059:94059:1219/134241.093233:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1793] vaInitialize failed: unknown libva error
+[94059:94059:1219/134241.094520:ERROR:ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc:248] '--ozone-platform=wayland' is not compatible with Vulkan. Consider switching to '--ozone-platform=x11' or disabling Vulkan
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[94008:94008:1219/134241.112166:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[94008:94008:1219/134241.137717:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[94555:94555:1219/134246.205207:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1793] vaInitialize failed: unknown libva error
+[94555:94555:1219/134246.205997:ERROR:ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc:248] '--ozone-platform=wayland' is not compatible with Vulkan. Consider switching to '--ozone-platform=x11' or disabling Vulkan
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[94483:94483:1219/134246.270544:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[94483:94483:1219/134246.291719:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+[2026-12-19 13:51:41.204] [info] Using configuration file /nix/store/zzqz24s3bs7p0i8dib1wprg7q6w4grl1-waybar-0.15.0/etc/xdg/waybar/config.jsonc
+[2026-12-19 13:51:41.207] [info] Using CSS file /nix/store/zzqz24s3bs7p0i8dib1wprg7q6w4grl1-waybar-0.15.0/etc/xdg/waybar/style.css
+[2026-12-19 13:51:41.214] [warning] module sway/workspaces: Disabling module "sway/workspaces", Socket path is empty
+[2026-12-19 13:51:41.217] [warning] module sway/mode: Disabling module "sway/mode", Socket path is empty
+[2026-12-19 13:51:41.220] [warning] module sway/scratchpad: Disabling module "sway/scratchpad", Socket path is empty
+[2026-12-19 13:51:41.224] [warning] module sway/window: Disabling module "sway/window", Socket path is empty
+[2026-12-19 13:51:41.224] [error] media stopped unexpectedly, is it endless?
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event9 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event8 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event7 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event6 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event5 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/mouse0 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/mice (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event4 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event3 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event2 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event1 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] Can't open /dev/input/event0 (are you in the input group?): EACCES Permission denied
+[2026-12-19 13:51:41.227] [warning] module keyboard-state: Disabling module "keyboard-state", Failed to find keyboard device: EACCES Permission denied
+[2026-12-19 13:51:41.230] [warning] module sway/language: Disabling module "sway/language", Socket path is empty
+[2026-12-19 13:51:41.230] [warning] No battery named BAT2
+[2026-12-19 13:51:41.230] [warning] Error while creating the menu : Failed to expand file: $HOME/.config/waybar/power_menu.xml. Menu popup not activated.
+Discharging
+[2026-12-19 13:51:41.337] [error] Failed to query power-profiles-daemon via dbus: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[2026-12-19 13:51:41.343] [info] Bar configured (width: 1920, height: 30) for output: eDP-1
+[97867:97867:1219/135204.634461:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1793] vaInitialize failed: unknown libva error
+[97867:97867:1219/135204.635238:ERROR:ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc:248] '--ozone-platform=wayland' is not compatible with Vulkan. Consider switching to '--ozone-platform=x11' or disabling Vulkan
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[97797:97797:1219/135204.698760:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[97797:97797:1219/135204.735247:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.Secret”
+Gdk-Message: 13:54:06.155: Unable to load hand2 from the cursor theme
+Gdk-Message: 13:54:06.175: Unable to load arrow from the cursor theme
+Gdk-Message: 13:54:06.175: Unable to load hand2 from the cursor theme
+Gdk-Message: 13:54:06.578: Unable to load arrow from the cursor theme

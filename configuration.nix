@@ -148,6 +148,13 @@
     };
   };
 
+  programs.bash.interactiveShellInit = ''
+    shopt -u huponexit
+    run() {
+        setsid -f "$@" >/dev/null 2>&1 < /dev/null
+    }
+  '';
+
   programs.bash.shellAliases = {
 	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	build = ''sudo nixos-rebuild build --flake path:/etc/nixos#nixos'';

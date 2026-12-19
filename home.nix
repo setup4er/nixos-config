@@ -7,6 +7,7 @@
 
     # Install programs here
     home.packages = with pkgs; [
+        # Apps
         telegram-desktop
         discord
         google-chrome
@@ -15,6 +16,9 @@
         grim
         slurp
         wl-clipboard
+        
+        # Waybar
+        waybar
 
         # Terminal
         kitty
