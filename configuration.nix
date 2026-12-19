@@ -36,8 +36,16 @@
   networking.nameservers = ["77.88.8.8" "1.1.1.1"];
   networking.networkmanager.dns = "none";
 
+    # Bluetooth settings
+    hardware.bluetooth = {
+        enable = true;
+        powerOnBoot = false;
+    };
+    services.blueman.enable = true;
+
+
   # Set your time zone.
-  # time.timeZone = "Europe/Amsterdam";
+  time.timeZone = "Europe/Minsk";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -64,10 +72,10 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
+   services.pipewire = {
+     enable = true;
+     pulse.enable = true;
+   };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;

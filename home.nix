@@ -22,6 +22,9 @@
         kitty # Terminal
         quickshell # Windows workspace
 
+        #File manager
+        kdePackages.dolphin
+
         # NEOVIM
         neovim
         repgrep
