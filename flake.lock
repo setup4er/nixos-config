@@ -37,10 +37,27 @@
         "type": "github"
       }
     },
+    "quickshell-overview": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796225080,
+        "narHash": "sha256-L4kGuFhn7Sq2JEIiQEblS6GV1KQbOhs4e5iiPj9Mw+w=",
+        "owner": "Shanu-Kumawat",
+        "repo": "quickshell-overview",
+        "rev": "4fc131d7eedb594cf9b4c2a081e65b82a036751f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Shanu-Kumawat",
+        "repo": "quickshell-overview",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "quickshell-overview": "quickshell-overview"
       }
     }
   },

@@ -111,7 +111,6 @@
 
     # Graphical shell 
     programs.hyprland.enable = true;
-
     # Default redactor system variable
     environment.variables.EDITOR = "nvim";
     environment.variables.VISUAL = "nvim";

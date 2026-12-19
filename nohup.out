@@ -50,3 +50,7 @@ Gdk-Message: 14:11:40.943: Unable to load hand2 from the cursor theme
 Gdk-Message: 14:11:40.956: Unable to load arrow from the cursor theme
 Gdk-Message: 14:11:40.957: Unable to load hand2 from the cursor theme
 Gdk-Message: 14:11:41.006: Unable to load arrow from the cursor theme
+Gdk-Message: 14:20:36.642: Unable to load hand2 from the cursor theme
+Gdk-Message: 14:20:36.917: Unable to load arrow from the cursor theme
+[97797:97848:1219/142324.457868:ERROR:google_apis/gcm/engine/connection_factory_impl.cc:474] ConnectionHandler failed with net error: -2
+Gdk-Message: 14:26:57.997: Error reading events from display: Broken pipe

@@ -5,7 +5,11 @@
 			url = "github:nix-community/home-manager/release-26.05";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
-	};
+        quickshell-overview = {
+            url = "github:Shanu-Kumawat/quickshell-overview";
+            flake = false;
+        };
+    };
 
 	outputs = { self, nixpkgs, home-manager, ... }@inputs: 
 		

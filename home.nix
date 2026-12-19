@@ -17,11 +17,10 @@
         slurp
         wl-clipboard
         
-        # Waybar
-        waybar
-
-        # Terminal
-        kitty
+        # Hyprland visual programs
+        waybar # Taskbar
+        kitty # Terminal
+        quickshell
 
         # NEOVIM
         neovim
@@ -33,10 +32,14 @@
     # Symlinks needs for connect configs to system
 	home.activation.linkDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 	mkdir -p "${config.home.homeDirectory}/.config"
-	ln -sfn /etc/nixos/configs/nvim "${config.home.homeDirectory}/.config/nvim"
-	ln -sfn /etc/nixos/configs/hypr "${config.home.homeDirectory}/.config/hypr"
+    mkdir -p "${config.home.homeDirectory}/.local/share"
+
+        ln -sfn /etc/nixos/configs/nvim "${config.home.homeDirectory}/.config/nvim"
         ln -sfn /etc/nixos/configs/kitty "${config.home.homeDirectory}/.config/kitty"
-    '';
+        
+        ln -sfn /etc/nixos/configs/hypr "${config.home.homeDirectory}/.config/hypr"
+        ln -sfn "${inputs.quickshell-overview}" "${config.home.homeDirectory}/.local/share/quickshell-overview"
+        '';
 
 
 	programs.home-manager.enable = true;
