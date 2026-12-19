@@ -34,6 +34,8 @@
 	mkdir -p "${config.home.homeDirectory}/.config"
     mkdir -p "${config.home.homeDirectory}/.local/share"
     mkdir -p "${config.home.homeDirectory}/.config/quickshell/overview"
+    mkdir -p "${config.home.homeDirectory}/.local/share/hyprland/plugins"
+
         ln -sfn /etc/nixos/configs/nvim "${config.home.homeDirectory}/.config/nvim"
 
         ln -sfn /etc/nixos/configs/kitty "${config.home.homeDirectory}/.config/kitty"
