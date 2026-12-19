@@ -147,12 +147,30 @@
     };
   };
 
-  programs.bash.interactiveShellInit = ''
-    shopt -u huponexit
-    run() {
+programs.bash.interactiveShellInit = ''
+  shopt -u huponexit
+
+  run() {
+    if [ $# -eq 0 ]; then
+      echo "Использование: run <программа> [аргументы]"
+      return 1
+    fi
+
+    if ! command -v "$1" >/dev/null 2>&1; then
+        echo "Программа не найдена: $1"
+        return 127
+        fi
+
         setsid -f "$@" >/dev/null 2>&1 < /dev/null
     }
-  '';
+
+  # Автодополнение программ и их аргументов по Tab (работает как у sudo)
+    if declare -F _command >/dev/null; then
+        complete -F _command run
+    else
+        complete -c run
+    fi
+'';
 
   programs.bash.shellAliases = {
 	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
