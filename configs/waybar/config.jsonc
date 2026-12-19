@@ -1,0 +1,55 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 8,
+
+  "modules-left": [
+    "cpu",
+    "memory"
+  ],
+
+  "modules-center": [
+    "clock"
+  ],
+
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "battery",
+    "tray"
+  ],
+
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 2
+  },
+
+  "memory": {
+    "format": "RAM {}%",
+    "interval": 5
+  },
+
+  "clock": {
+    "format": "{:%I:%M %p}"
+  },
+
+  "network": {
+    "format-wifi": "Wi-Fi {essid}",
+    "format-ethernet": "Ethernet",
+    "format-disconnected": "Offline"
+  },
+
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "Muted"
+  },
+
+  "battery": {
+    "format": "BAT {capacity}%"
+  },
+
+  "tray": {
+    "spacing": 8
+  }
+}

@@ -188,6 +188,7 @@ programs.bash.interactiveShellInit = ''
 	flake = "nvim /etc/nixos/flake.nix";
 	home = "nvim /etc/nixos/home.nix";
     hypr = "nvim /etc/nixos/configs/hypr/hyprland.lua";
+    nixd = "cd /etc/nixos";
 };
   # List services that you want to enable:
 

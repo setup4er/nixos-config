@@ -42,7 +42,8 @@
         
         ln -sfn /etc/nixos/configs/hypr "${config.home.homeDirectory}/.config/hypr"
         ln -sfn "${inputs.quickshell-overview}" "${config.home.homeDirectory}/.local/share/quickshell-overview"
-        ln -sfn /etc/nixos/configs/quickshell-overview/config.json "${config.home.homeDirectory}/.config/quickshell/overview/config.json"
+        ln -sfn /etc/nixos/configs/quickshell-overview "${config.home.homeDirectory}/.config/quickshell/overview"
+        ln -sfn /etc/nixos/configs/waybar "${config.home.homeDirectory}/.config/waybar"
         '';
 
 
