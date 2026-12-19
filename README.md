@@ -51,7 +51,7 @@ reboot
 | --- | --- |
 | **Graphical interface** | Hyprland |
 | **Boot** | GRUB2 |
-| **Max gen** | 5 Generations |
+| **Max gen** | 2 Generations |
 | **Default redactor** | NEOVIM |
 
 - In system using **Home Manager**. All configs located in `/etc/nixos`.

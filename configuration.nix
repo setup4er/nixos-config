@@ -3,20 +3,33 @@
 {
 
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.grub = {
-  	enable = true;
-	device = "nodev";
-	efiSupport = true;
-	useOSProber = true;
-	configurationLimit = 5;
+  boot.loader = {
+    systemd-boot.enable = false;
+    timeout = null;
+    efi.canTouchEfiVariables = true;
+
+    grub = {
+  	    enable = true;
+	    device = "nodev";
+	    efiSupport = true;
+	    useOSProber = true;
+	    configurationLimit = 2;
+        
+        extraEntries = ''
+        menuentry "Windows" {
+            insmod part_gpt
+            insmod fat
+            insmod search_fs_file
+            insmod chain
+           search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+         chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+        '';
+
+    };
   };
 
-  boot.loader.efi.canTouchEfiVariables = true;
-  
-
   networking.hostName = hostName; # Define your hostname.
-
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
@@ -68,6 +81,12 @@
         networkmanager
      ];
    };
+  
+  # Rules for users
+  systemd.tmpfiles.rules = [
+    "d /etc/nixos 0755 ${userName} users -"
+    "Z /etc/nixos - ${userName} users -"
+  ];
 
   # programs.firefox.enable = true;
 
@@ -142,9 +161,9 @@
 	la = "ls -a";
 	cls = "clear";
 	
-	conf = "sudoedit /etc/nixos/configuration.nix";
-	flake = "sudoedit /etc/nixos/flake.nix";
-	home = "sudoedit /etc/nixos/home.nix";
+	conf = "nvim /etc/nixos/configuration.nix";
+	flake = "nvim /etc/nixos/flake.nix";
+	home = "nvim /etc/nixos/home.nix";
 };
   # List services that you want to enable:
 
