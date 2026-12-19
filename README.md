@@ -51,6 +51,18 @@ reboot
 
 You can connect via ethernet cabel or via Wi-Fi adapter. Ethernet cabel settings automatically. You can use Wi-Fi adapter via `nmcli`.
 
+Example:
+1) Check NM and interfaces:
+```
+sudo systemctl status NetworkManager
+nmcli device status
+nmcli general status
+```
+2) Connect to Wi-Fi:    
+```
+nmcli device wifi list
+nmcli device wifi connect "SSID" password "PASSWORD"
+```
 ---
 
 ## Configuration
@@ -64,15 +76,16 @@ You can connect via ethernet cabel or via Wi-Fi adapter. Ethernet cabel settings
 
 - In system using **Home Manager**. All configs located in `/etc/nixos`.
 
-- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer some config folders in home directory.
+- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer some config folders in home directory via symlinks.
 
 ### Config system:
 | Program | Place config |
 | --- | --- |
 | **Hyprland** | `/etc/nixos/hypr` |
 | **NeoVim** | `/etc/nixos/nvim` |
-| **Kitty** | `/etc/nixos/home.nix` (via config HomeManager) |
+| **Kitty** | `/etc/nixos/kitty` (via config HomeMana) |
 
+On every config file should be create symlink in `home.nix` (like hypr or nvim).
 
 ---
 
@@ -90,3 +103,9 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 | **conf** | Open `configuration.nix` file via **neovim** with sudo |
 | **home** | Open `home.nix` file via **neovim** with sudo |
 | **clean** | Clean system with garbage collector |
+
+---
+
+## Install programs
+
+We can install program via `home.nix`.

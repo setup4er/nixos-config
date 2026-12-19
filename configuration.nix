@@ -83,18 +83,20 @@
     "Z /etc/nixos - ${userName} users -"
   ];
 
-  # programs.firefox.enable = true;
+    nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-	htop
-	git
-	nodejs_22
-	gcc
-  ];
+    environment.systemPackages = with pkgs; [
+        vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+        wget
+	    htop
+	    git
+	    nodejs_22
+        gcc
+        tree
+        docker
+    ];
     # Fonts packages. Here you can install font package.
     fonts.packages = with pkgs; [
         nerd-fonts.jetbrains-mono
@@ -161,6 +163,7 @@
 	conf = "nvim /etc/nixos/configuration.nix";
 	flake = "nvim /etc/nixos/flake.nix";
 	home = "nvim /etc/nixos/home.nix";
+    hypr = "nvim /etc/nixos/hypr/hyprland.lua";
 };
   # List services that you want to enable:
 
