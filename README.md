@@ -84,7 +84,7 @@ nmcli device wifi connect "SSID" password "PASSWORD"
 | **Hyprland** | `/etc/nixos/configs/hypr` |
 | **NeoVim** | `/etc/nixos/configs/nvim` |
 | **Kitty** | `/etc/nixos/configs/kitty` |
-
+| **Quickshell** | `/etc/nixos/configs/quickshell-overview` |
 On every config file should be create symlink in `home.nix` (like hypr or nvim).
 
 ---
@@ -109,3 +109,11 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 ## Install programs
 
 We can install program via `home.nix`.
+
+---
+
+## Hyprland
+
+### Hotkeys
+`Super + J` - Swap windows.
+---

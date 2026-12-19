@@ -20,7 +20,7 @@
         # Hyprland visual programs
         waybar # Taskbar
         kitty # Terminal
-        quickshell
+        quickshell # Windows workspace
 
         # NEOVIM
         neovim
