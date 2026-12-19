@@ -163,7 +163,7 @@
 	conf = "nvim /etc/nixos/configuration.nix";
 	flake = "nvim /etc/nixos/flake.nix";
 	home = "nvim /etc/nixos/home.nix";
-    hypr = "nvim /etc/nixos/hypr/hyprland.lua";
+    hypr = "nvim /etc/nixos/configs/hypr/hyprland.lua";
 };
   # List services that you want to enable:
 

@@ -5,10 +5,16 @@
 	home.homeDirectory = "/home/${userName}";
 	home.stateVersion = "26.05";
 
+    # Install programs here
     home.packages = with pkgs; [
         telegram-desktop
         discord
         google-chrome
+
+        # Clipboard
+        grim
+        slurp
+        wl-clipboard
 
         # Terminal
         kitty
@@ -20,6 +26,7 @@
         tree-sitter
    ];
 
+    # Symlinks needs for connect configs to system
 	home.activation.linkDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 	mkdir -p "${config.home.homeDirectory}/.config"
 	ln -sfn /etc/nixos/configs/nvim "${config.home.homeDirectory}/.config/nvim"

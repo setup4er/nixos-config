@@ -74,16 +74,16 @@ nmcli device wifi connect "SSID" password "PASSWORD"
 | **Max gen** | 2 Generations |
 | **Default redactor** | NEOVIM |
 
-- In system using **Home Manager**. All configs located in `/etc/nixos`.
+- In system using **Home Manager**. All configs located in `/etc/nixos/configs`.
 
 - Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer some config folders in home directory via symlinks.
 
 ### Config system:
 | Program | Place config |
 | --- | --- |
-| **Hyprland** | `/etc/nixos/hypr` |
-| **NeoVim** | `/etc/nixos/nvim` |
-| **Kitty** | `/etc/nixos/kitty` (via config HomeMana) |
+| **Hyprland** | `/etc/nixos/configs/hypr` |
+| **NeoVim** | `/etc/nixos/configs/nvim` |
+| **Kitty** | `/etc/nixos/configs/kitty` |
 
 On every config file should be create symlink in `home.nix` (like hypr or nvim).
 
