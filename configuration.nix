@@ -75,11 +75,6 @@
   users.users.${userName} = {
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
-     packages = with pkgs; [
-        tree
-        kitty
-        networkmanager
-     ];
    };
   
   # Rules for users

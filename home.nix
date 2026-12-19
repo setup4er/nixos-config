@@ -14,25 +14,16 @@
 		vimAlias = true;
 
 		extraPackages = with pkgs; [
-			gcc
-			git
 			ripgrep
 			fd
 			tree-sitter
 		];
 	};
-	xdg.configFile."nvim" = {
-		source = ./nvim;
-		recursive = true;
-	};
+	
+	xdg.configFile."nvim".source = ./nvim;
+	xdg.configFile."hypr".source = ./hypr;
 
-        # Hyprland configuration setting up via hyprland.conf
-    wayland.windowManager.hyprland = {
-        enable = true;
-        extraConfig = builtins.readFile ./hypr/hyprland.conf;
-    };
-
-        # Kitty terminal configuration 
+    # Kitty terminal configuration 
     programs.kitty = {
         enable = true;
 

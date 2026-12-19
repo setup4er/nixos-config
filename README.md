@@ -45,6 +45,14 @@ reboot
 2) Use comfortable !:)
 ---
 
+---
+
+## Internet connection !!!
+
+You can connect via ethernet cabel or via Wi-Fi adapter. Ethernet cabel settings automatically. You can use Wi-Fi adapter via `nmcli`.
+
+---
+
 ## Configuration
 
 | Parameter | Value |
