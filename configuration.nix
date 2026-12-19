@@ -150,7 +150,9 @@
 	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	build = ''sudo nixos-rebuild build --flake path:/etc/nixos#nixos'';
 	update = ''sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
-	
+
+    clean = ''sudo nix-collect-garbage'';
+
 	rollback = "sudo nixos-rebuild switch --rollback";
 
 	la = "ls -a";

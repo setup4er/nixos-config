@@ -89,3 +89,4 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 | **flake** | Open `flake.nix` via **neovim** with sudo |
 | **conf** | Open `configuration.nix` file via **neovim** with sudo |
 | **home** | Open `home.nix` file via **neovim** with sudo |
+| **clean** | Clean system with garbage collector |
