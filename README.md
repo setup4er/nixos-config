@@ -85,6 +85,7 @@ nmcli device wifi connect "SSID" password "PASSWORD"
 | **NeoVim** | `/etc/nixos/configs/nvim` |
 | **Kitty** | `/etc/nixos/configs/kitty` |
 | **Quickshell** | `/etc/nixos/configs/quickshell-overview` |
+---
 On every config file should be create symlink in `home.nix` (like hypr or nvim).
 
 ---
@@ -104,7 +105,11 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 | **home** | Open `home.nix` file via **neovim** with sudo |
 | **clean** | Clean system with garbage collector |
 | **nixd** | Open conf repository dir kind `/etc/nixos`|
+| **waybar_reload** | Refresh and update settings of waybar from config file: `/etc/nixos/configs/waybar` |
+| **waybarconf** | Open `waybar/conig.jsonc` via **neovim** |
+| **waybarstyle** | Open `waybar/style.css` via **neovim** |
 ---
+
 
 ## Install programs
 

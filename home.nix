@@ -11,7 +11,8 @@
         telegram-desktop
         discord
         google-chrome
-
+        lm_sensors
+        prismlauncher
         # Clipboard
         grim
         slurp

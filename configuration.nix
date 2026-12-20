@@ -197,6 +197,11 @@ programs.bash.interactiveShellInit = ''
 	home = "nvim /etc/nixos/home.nix";
     hypr = "nvim /etc/nixos/configs/hypr/hyprland.lua";
     nixd = "cd /etc/nixos";
+    
+    # Waybar Aliases
+    waybar_reload = "pkill -SIGUSR2 waybar || (pkill waybar; waybar &)";
+    waybarconf = "nvim /etc/nixos/configs/waybar/config.jsonc";
+    waybarstyle = "nvim /etc/nixos/configs/waybar/style.css";
 };
   # List services that you want to enable:
 
