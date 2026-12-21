@@ -1,6 +1,182 @@
-window#waybar {
-  background-color: #11111b;
-  color: #cdd6f4;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font";
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
 }
-#clock { color: #74c7ec; }
+
+window#waybar {
+    background: transparent;
+    color: #dce3f0;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(18, 22, 32, 0.94);
+    border: 1px solid rgba(135, 160, 205, 0.13);
+    border-radius: 12px;
+    padding: 3px 8px;
+}
+
+.modules-left {
+    margin-left: 0;
+}
+
+.modules-center {
+    padding: 3px 18px;
+}
+
+.modules-right {
+    padding: 3px 10px;
+}
+
+#custom-sensors,
+#cpu,
+#memory,
+#temperature,
+#disk,
+#clock,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    padding: 4px 9px;
+    margin: 0 2px;
+    border-radius: 8px;
+    color: #cbd6e8;
+    transition: all 200ms ease;
+}
+
+#custom-sensors {
+    color: #a9c7ff;
+    font-size: 16px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+#custom-sensors:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#disk:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover {
+    background: rgba(137, 171, 230, 0.14);
+    color: #ffffff;
+}
+
+.sensor-item {
+    background: rgba(29, 37, 52, 0.98);
+    border: 1px solid rgba(135, 160, 205, 0.10);
+    border-radius: 8px;
+    margin-left: 3px;
+    padding: 3px 7px;
+}
+
+#cpu {
+    color: #a9c7ff;
+}
+
+#memory {
+    color: #c3a6ff;
+}
+
+#temperature {
+    color: #f0bc86;
+}
+
+#temperature.critical {
+    color: #ff6b81;
+    background: rgba(255, 75, 100, 0.13);
+}
+
+#disk {
+    color: #8bd5ca;
+}
+
+#clock {
+    color: #a9c7ff;
+    font-size: 13px;
+    font-weight: 700;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+#network {
+    color: #8bbcff;
+}
+
+#bluetooth {
+    color: #9ab8ff;
+}
+
+#pulseaudio {
+    color: #c3a6ff;
+}
+
+#pulseaudio.muted {
+    color: #777f91;
+}
+
+#backlight {
+    color: #f5d69b;
+}
+
+#battery {
+    color: #a6d9b8;
+}
+
+#battery.warning {
+    color: #f0bc86;
+    background: rgba(240, 188, 134, 0.10);
+}
+
+#battery.critical {
+    color: #ff6b81;
+    background: rgba(255, 75, 100, 0.13);
+}
+
+#battery.charging {
+    color: #8bd5ca;
+}
+
+#tray {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+tooltip {
+    background: rgba(18, 22, 32, 0.98);
+    border: 1px solid rgba(135, 160, 205, 0.2);
+    border-radius: 10px;
+    padding: 9px;
+    color: #dce3f0;
+}
+
+tooltip label {
+    color: #dce3f0;
+}
+
+menu {
+    background: #171d29;
+    color: #dce3f0;
+    border: 1px solid #343f53;
+    border-radius: 10px;
+}
+
+menuitem {
+    padding: 6px 12px;
+}
+
+menuitem:hover {
+    background: #29364d;
+}
 

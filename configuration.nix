@@ -43,7 +43,9 @@
     };
     services.blueman.enable = true;
 
-
+    # Cooler processor
+    services.thermald.enable = true;
+    services.power-profiles-daemon.enable = true;
   # Set your time zone.
   time.timeZone = "Europe/Minsk";
 
@@ -181,25 +183,29 @@ programs.bash.interactiveShellInit = ''
 '';
 
   programs.bash.shellAliases = {
+
+    # Build/Rebuild/Update Aliases (System Aliases)
 	rebuild = ''sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
 	build = ''sudo nixos-rebuild build --flake path:/etc/nixos#nixos'';
 	update = ''sudo nix flake update /etc/nixos && sudo nixos-rebuild switch --flake path:/etc/nixos#nixos'';
-
     clean = ''sudo nix-collect-garbage'';
-
 	rollback = "sudo nixos-rebuild switch --rollback";
-
+    
+    # Console Aliases
 	la = "ls -a";
 	cls = "clear";
-	
+    
+    # Nvim Aliases
 	conf = "nvim /etc/nixos/configuration.nix";
 	flake = "nvim /etc/nixos/flake.nix";
 	home = "nvim /etc/nixos/home.nix";
     hypr = "nvim /etc/nixos/configs/hypr/hyprland.lua";
+    
+    # Directory Aliases
     nixd = "cd /etc/nixos";
     
     # Waybar Aliases
-    waybar_reload = "pkill -SIGUSR2 waybar || (pkill waybar; waybar &)";
+    waybar_reload = "pkill -SIGUSR2 waybar || (pkill waybar; nohup waybar &)";
     waybarconf = "nvim /etc/nixos/configs/waybar/config.jsonc";
     waybarstyle = "nvim /etc/nixos/configs/waybar/style.css";
 };

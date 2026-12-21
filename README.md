@@ -97,7 +97,7 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 | Alias | Description |
 | --- | --- |
 | **rebuild** | Rebuild and switch to the new system configuration |
-| **upgrade** | Update flake inputs and rebuild the system |
+| **updade** | Update flake inputs and rebuild the system |
 | **build** | Test build the system configuration without switching |
 | **cls** | Fast clear console |
 | **flake** | Open `flake.nix` via **neovim** with sudo |

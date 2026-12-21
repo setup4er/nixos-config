@@ -7,3 +7,4 @@ Discharging
 [2026-12-20 12:38:47.650] [info] Using CSS file /home/ivan-thecat/.config/waybar/style.css
 Discharging
 [2026-12-20 12:38:47.761] [info] Bar configured (width: 1920, height: 34) for output: eDP-1
+Gdk-Message: 13:41:55.836: Error reading events from display: Broken pipe

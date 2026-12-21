@@ -12,16 +12,23 @@
         discord
         google-chrome
         lm_sensors
-        prismlauncher
+        inputs.freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
+        jdk21
         # Clipboard
         grim
         slurp
         wl-clipboard
-        
+
         # Hyprland visual programs
         waybar # Taskbar
         kitty # Terminal
         quickshell # Windows workspace
+
+        # Waybar utilities
+        pavucontrol
+        brightnessctl
+        networkmanagerapplet
+        blueman
 
         #File manager
         kdePackages.dolphin
