@@ -205,7 +205,7 @@ programs.bash.interactiveShellInit = ''
     nixd = "cd /etc/nixos";
     
     # Waybar Aliases
-    waybar_reload = "pkill -SIGUSR2 waybar || (pkill waybar; nohup waybar &)";
+    waybar_reload = "pkill -SIGUSR2 waybar || (pkill waybar; waybar 2>/dev/null)";
     waybarconf = "nvim /etc/nixos/configs/waybar/config.jsonc";
     waybarstyle = "nvim /etc/nixos/configs/waybar/style.css";
 };

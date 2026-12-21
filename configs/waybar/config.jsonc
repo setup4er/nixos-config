@@ -1,12 +1,16 @@
+
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
-  "spacing": 8,
+  "height": 38,
+  "spacing": 5,
+
+  "margin-top": 7,
+  "margin-left": 10,
+  "margin-right": 10,
 
   "modules-left": [
-    "cpu",
-    "memory"
+    "group/sensors"
   ],
 
   "modules-center": [
@@ -15,42 +19,194 @@
 
   "modules-right": [
     "network",
+    "bluetooth",
     "pulseaudio",
+    "backlight",
     "battery",
     "tray"
   ],
 
+  "group/sensors": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": true,
+      "children-class": "sensor-item"
+    },
+    "modules": [
+      "custom/sensors",
+      "cpu",
+      "memory",
+      "temperature",
+      "disk"
+    ]
+  },
+
+  "custom/sensors": {
+    "format": "󰍛",
+    "tooltip": true,
+    "tooltip-format": "Системные датчики\nНажми для раскрытия",
+    "on-click": "true"
+  },
+
   "cpu": {
-    "format": "CPU {usage}%",
-    "interval": 2
+    "interval": 2,
+    "format": "󰻠 {usage}%",
+    "format-alt": "󰻠 {load}",
+    "tooltip": true,
+    "tooltip-format": "CPU usage: {usage}%\nLoad: {load}"
   },
 
   "memory": {
-    "format": "RAM {}%",
-    "interval": 5
+    "interval": 3,
+    "format": "󰘚 {percentage}%",
+    "format-alt": "󰘚 {used:0.1f}G / {total:0.1f}G",
+    "tooltip": true,
+    "tooltip-format": "RAM: {used:0.2f} GiB / {total:0.2f} GiB\nИспользование: {percentage}%"
+  },
+
+  "temperature": {
+    "interval": 3,
+    "format": "󰔏 {temperatureC}°C",
+    "critical-threshold": 80,
+    "format-critical": "󰸁 {temperatureC}°C",
+    "tooltip": true,
+    "tooltip-format": "Температура: {temperatureC}°C"
+  },
+
+  "disk": {
+    "interval": 30,
+    "path": "/",
+    "format": "󰋊 {percentage_used}%",
+    "tooltip": true,
+    "tooltip-format": "Корневой раздел\nЗанято: {used}\nВсего: {total}\nСвободно: {free}"
   },
 
   "clock": {
-    "format": "{:%I:%M %p}"
+    "interval": 1,
+    "format": "󰥔  {:%H:%M}",
+    "format-alt": "󰃭  {:%A, %d %B %Y}",
+    "tooltip": true,
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "left",
+      "on-scroll": 1,
+
+      "format": {
+        "months": "<span color='#a9c7ff'><b>{}</b></span>",
+        "days": "<span color='#dce3f0'>{}</span>",
+        "weeks": "<span color='#7d91ad'>W{}</span>",
+        "weekdays": "<span color='#8bbcff'><b>{}</b></span>",
+        "today": "<span color='#ffffff' background='#527bbd'><b>{}</b></span>"
+      }
+    },
+
+    "actions": {
+      "on-click-right": "mode",
+      "on-click": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
 
   "network": {
-    "format-wifi": "Wi-Fi {essid}",
-    "format-ethernet": "Ethernet",
-    "format-disconnected": "Offline"
+    "interval": 3,
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-disconnected": "󰤭  Offline",
+    "format-disabled": "󰤮  Disabled",
+    "tooltip": true,
+    "tooltip-format-wifi": "Wi-Fi: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nInterface: {ifname}",
+    "tooltip-format-ethernet": "Ethernet\nIP: {ipaddr}\nInterface: {ifname}",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-on": "󰂯",
+    "format-connected": "󰂱 {device_alias}",
+    "tooltip": true,
+    "tooltip-format": "Bluetooth: {status}\nУстройство: {device_alias}",
+    "on-click": "blueman-manager"
   },
 
   "pulseaudio": {
-    "format": "VOL {volume}%",
-    "format-muted": "Muted"
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "󰂰 {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-icons": {
+      "headphone": "󰋋",
+      "hands-free": "󰋎",
+      "headset": "󰋎",
+      "phone": "",
+      "portable": "",
+      "car": "󰄋",
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "scroll-step": 5,
+    "tooltip": true,
+    "tooltip-format": "Устройство: {desc}\nГромкость: {volume}%",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
-  "battery": {
-    "format": "BAT {capacity}%"
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "󰃟 {percent}%",
+    "tooltip": true,
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
   },
+
+
+
+"battery": {
+    "interval": 10,
+
+    "states": {
+        "warning": 30,
+        "critical": 15
+    },
+
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-discharging": "{icon}  {capacity}%",
+    "format-full": "󰁹  {capacity}%",
+
+    "format-alt": "{icon}  {time}",
+
+    "format-icons": [
+        "󰂎",
+        "󰁺",
+        "󰁻",
+        "󰁼",
+        "󰁽",
+        "󰁾",
+        "󰁿",
+        "󰂀",
+        "󰂁",
+        "󰂂",
+        "󰁹"
+    ],
+
+    "tooltip": true,
+    "tooltip-format": "Заряд: {capacity}%\nМощность: {power} W\nОсталось: {time}"
+},
+
 
   "tray": {
-    "spacing": 8
+    "icon-size": 17,
+    "spacing": 9
   }
-
 }
+
