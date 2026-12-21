@@ -1,4 +1,3 @@
-
 {
   "layer": "top",
   "position": "top",
@@ -18,6 +17,8 @@
   ],
 
   "modules-right": [
+    "hyprland/language",
+    "custom/netinfo",
     "network",
     "bluetooth",
     "pulseaudio",
@@ -82,9 +83,37 @@
     "tooltip-format": "Корневой раздел\nЗанято: {used}\nВсего: {total}\nСвободно: {free}"
   },
 
+  "hyprland/language": {
+    "format": "󰌌 {short}",
+    "tooltip": true,
+    "tooltip-format": "Раскладка: {short}"
+  },
+
+  "custom/netinfo": {
+    "exec": "sh /etc/nixos/configs/waybar/scripts/netinfo.sh",
+    "interval": 1,
+    "return-type": "json",
+    "tooltip": true,
+    "on-click": "nm-connection-editor",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "network": {
+    "interval": 3,
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-disconnected": "󰤭  Offline",
+    "format-disabled": "󰤮  Disabled",
+    "tooltip": true,
+    "tooltip-format-wifi": "Wi-Fi: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nInterface: {ifname}",
+    "tooltip-format-ethernet": "Ethernet\nIP: {ipaddr}\nInterface: {ifname}",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "nm-connection-editor"
+  },
+
   "clock": {
     "interval": 1,
-    "format": "󰥔  {:%H:%M}",
+    "format": "󰥔  {:%H:%M:%S}",
     "format-alt": "󰃭  {:%A, %d %B %Y}",
     "tooltip": true,
     "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
@@ -110,19 +139,6 @@
       "on-scroll-up": "shift_up",
       "on-scroll-down": "shift_down"
     }
-  },
-
-  "network": {
-    "interval": 3,
-    "format-wifi": "󰤨  {essid}",
-    "format-ethernet": "󰈀  {ipaddr}",
-    "format-disconnected": "󰤭  Offline",
-    "format-disabled": "󰤮  Disabled",
-    "tooltip": true,
-    "tooltip-format-wifi": "Wi-Fi: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nInterface: {ifname}",
-    "tooltip-format-ethernet": "Ethernet\nIP: {ipaddr}\nInterface: {ifname}",
-    "on-click": "nm-connection-editor",
-    "on-click-right": "nm-connection-editor"
   },
 
   "bluetooth": {
@@ -164,13 +180,11 @@
     "device": "intel_backlight",
     "format": "󰃟 {percent}%",
     "tooltip": true,
-    "on-scroll-up": "brightnessctl set +5%",
-    "on-scroll-down": "brightnessctl set 5%-"
+    "on-scroll-up": "brightnessctl set +1%",
+    "on-scroll-down": "brightnessctl set 1%-"
   },
 
-
-
-"battery": {
+  "battery": {
     "interval": 10,
 
     "states": {
@@ -201,12 +215,10 @@
 
     "tooltip": true,
     "tooltip-format": "Заряд: {capacity}%\nМощность: {power} W\nОсталось: {time}"
-},
-
+  },
 
   "tray": {
     "icon-size": 17,
     "spacing": 9
   }
 }
-

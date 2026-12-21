@@ -1,4 +1,3 @@
-
 * {
     font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font";
     font-size: 12px;
@@ -38,8 +37,10 @@ window#waybar {
 #memory,
 #temperature,
 #disk,
-#clock,
+#hyprland-language,
+#custom-netinfo,
 #network,
+#clock,
 #bluetooth,
 #pulseaudio,
 #backlight,
@@ -64,6 +65,8 @@ window#waybar {
 #memory:hover,
 #temperature:hover,
 #disk:hover,
+#hyprland-language:hover,
+#custom-netinfo:hover,
 #network:hover,
 #bluetooth:hover,
 #pulseaudio:hover,
@@ -102,16 +105,31 @@ window#waybar {
     color: #8bd5ca;
 }
 
+#hyprland-language {
+    color: #9ab8ff;
+    font-weight: 700;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+#custom-netinfo {
+    color: #8bd5ca;
+}
+
+#network {
+    color: #8bbcff;
+}
+
+#network.disconnected {
+    color: #777f91;
+}
+
 #clock {
     color: #a9c7ff;
     font-size: 13px;
     font-weight: 700;
     padding-left: 14px;
     padding-right: 14px;
-}
-
-#network {
-    color: #8bbcff;
 }
 
 #bluetooth {
@@ -179,4 +197,3 @@ menuitem {
 menuitem:hover {
     background: #29364d;
 }
-
