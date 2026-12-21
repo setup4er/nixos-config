@@ -113,12 +113,17 @@ System aliases locating in `configuration.nix`. They are need for shortcut some 
 
 ## Install programs
 
-We can install program via `home.nix`.
+We can install program in `home.nix`.
 
 ---
 
 ## Hyprland
 
 ### Hotkeys
-`Super + J` - Swap windows.
+|Hotkey | Description |
+| --- | --- |
+| `Super + J` | Swap windows |
+| `Ctrl + T` | Create new terminal |
+| `Ctrl + Super + Left/Right` | Swap/create workspace |
+| `Ctrl + Super + Alt + Left/Right` | Swap/create workspace with swap focus window |
 ---
