@@ -17,14 +17,14 @@
   ],
 
   "modules-right": [
-    "hyprland/language",
     "custom/netinfo",
     "network",
     "bluetooth",
     "pulseaudio",
     "backlight",
     "battery",
-    "tray"
+    "tray",
+    "hyprland/language"
   ],
 
   "group/sensors": {

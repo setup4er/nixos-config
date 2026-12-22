@@ -14,6 +14,8 @@
         lm_sensors
         inputs.freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
         jdk21
+        vscode
+        
         # Clipboard
         grim
         slurp

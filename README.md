@@ -127,3 +127,9 @@ We can install program in `home.nix`.
 | `Ctrl + Super + Left/Right` | Swap/create workspace |
 | `Ctrl + Super + Alt + Left/Right` | Swap/create workspace with swap focus window |
 ---
+
+## Goals
+
+- [ ] Make fast change powermod via `powerprofilesctl` in batteru Waybar.
+- [ ] Fix workspace. Empty workspaces must be removed and moved.
+- [ ] Fix temperature in Waybar.

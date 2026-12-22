@@ -45,7 +45,10 @@
 
     # Cooler processor
     services.thermald.enable = true;
+
+    # Power mode
     services.power-profiles-daemon.enable = true;
+
   # Set your time zone.
   time.timeZone = "Europe/Minsk";
 
@@ -93,6 +96,7 @@
     "Z /etc/nixos - ${userName} users -"
   ];
 
+    # Enable download and install uncommmercial apps
     nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
