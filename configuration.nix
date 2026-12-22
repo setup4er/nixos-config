@@ -122,6 +122,7 @@
 
     # Conmpability layer to run standard unpached Linux binaries (Python C-extensions)
     programs.nix-ld.enable = true;
+    environment.localBinInPath = true;
 
     # Graphical shell 
     programs.hyprland.enable = true;

@@ -13,9 +13,12 @@
         google-chrome
         lm_sensors
         inputs.freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
-        jdk21
         vscode
         
+        # Languages & toolchains
+        uv
+        jdk21
+
         # Clipboard
         grim
         slurp
@@ -37,7 +40,9 @@
 
         # NEOVIM
         neovim
-        repgrep
+        ripgrep
+        pyright
+        ruff
         fd
         tree-sitter
    ];
