@@ -36,8 +36,15 @@
         networkmanagerapplet
         blueman
 
-        #File manager
+        # File manager
         kdePackages.dolphin
+        
+        # Microcontrollers packages
+        kicad
+        openocd
+        stlink
+        esptool
+        picocom
 
         # NEOVIM
         neovim
