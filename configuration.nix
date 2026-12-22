@@ -87,7 +87,7 @@
 
   users.users.${userName} = {
      isNormalUser = true;
-     extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
+     extraGroups = [ "wheel" "networkmanager" "dialout" "plugdev"]; # Enable ‘sudo’ for the user.
    };
   
   # Rules for users
@@ -120,9 +120,24 @@
     # Flakes setup
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-    # Conmpability layer to run standard unpached Linux binaries (Python C-extensions)
-    programs.nix-ld.enable = true;
-    environment.localBinInPath = true;
+      # Microcontrollers (udev rules) & Python/PlatformIO binary compatibility
+      services.udev.packages = with pkgs; [
+        openocd
+        stlink
+      ];
+
+      programs.nix-ld = {
+        enable = true;
+        libraries = with pkgs; [
+          stdenv.cc.cc.lib
+          zlib
+          libusb1
+          udev
+        ];
+      };
+
+      environment.localBinInPath = true;
+
 
     # Graphical shell 
     programs.hyprland.enable = true;

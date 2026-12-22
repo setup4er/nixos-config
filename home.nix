@@ -18,6 +18,7 @@
         # Languages & toolchains
         uv
         jdk21
+        python3
 
         # Clipboard
         grim
