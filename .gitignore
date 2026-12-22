@@ -22,5 +22,6 @@ secrets.local/
 secrets.local.nix
 *secret
 
+nohup.out
 
 hardware-configuration.nix

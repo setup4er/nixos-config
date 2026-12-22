@@ -125,9 +125,11 @@ We can install program in `home.nix`.
 |Hotkey | Description |
 | --- | --- |
 | `Super + J` | Swap windows |
-| `Ctrl + T` | Create new terminal |
+| `Super + V` | Make window in 'windowed mode' |
+| `Ctrl + Alt + T` | Create new terminal |
 | `Ctrl + Super + Left/Right` | Swap/create workspace |
 | `Ctrl + Super + Alt + Left/Right` | Swap/create workspace with swap focus window |
+| `Super + Tab` | Open workspace menu |
 ---
 
 ## Goals
