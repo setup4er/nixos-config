@@ -1,6 +1,8 @@
 # NIXOS CONFIGURATION
 
 
+### WARNING!!! Before install check install pgks in `home.nix` and remove useless packages like a Minecraft.
+
 ## Install (CLEAR SYSTEM)
 0) After generated `hardware-configuration.nix` you need delete default `mnt/etc/nixos/configuration.nix`.
 
