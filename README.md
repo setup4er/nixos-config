@@ -1,139 +1,131 @@
-# NIXOS CONFIGURATION
+# NixOS Configuration
 
+> [!WARNING]
+> Before installing, review `home.nix` and remove or comment out packages you don't need (e.g., FreesmLauncher/Minecraft, KiCad, etc.).
 
-### WARNING!!! Before install check install pgks in `home.nix` and remove useless packages like a Minecraft.
+## System Requirements
 
-## Install (CLEAR SYSTEM)
-0) After generated `hardware-configuration.nix` you need delete default `mnt/etc/nixos/configuration.nix`.
-
-1) Clone files repository in mount system directory in folder:
-```
-/mnt/etc/nixos
-```
-2) Configure file `flake.nix` to set user/host name.
-
-3) Write command in console:
-```bash
-sudo nixos-install --flake path:/mnt/etc/nixos#nixos
-```
-4) Restart a system:
-```bash
-reboot
-``` 
----
-
-## Install (INSTALLED SYSTEM)
-
-1) Clone files repository in system directory in folder:
-```
-/etc/nixos
-```
-2) Configure file `flake.nix` to set user/host name.
-
-3) Write command in console:
-```bash
-sudo nixos-rebuild switch --flake path:/etc/nixos#nixos
-```
-4) Restart a system:
-```bash
-reboot
-``` 
+| Component | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **Architecture & CPU** | x86_64, 2 cores (2.0 GHz+) | x86_64, 4–6+ cores / 8–12+ threads |
+| **Memory (RAM)** | 4 GB (+ swap) | 16 GB (8 GB minimum for comfortable multitasking) |
+| **Storage** | 40 GB free space (SSD) | 100+ GB NVMe SSD |
+| **Graphics (GPU)** | Integrated GPU with OpenGL 3.3+ | Modern integrated (Intel UHD/Iris, AMD) or dedicated GPU (OpenGL 4.x) |
+| **Firmware & Boot** | 64-bit UEFI | 64-bit UEFI (GPT, 256–512 MB EFI partition) |
+| **Connectivity & Ports** | Ethernet / Wi-Fi, USB 2.0 | Wi-Fi, Bluetooth, USB 2.0/3.0 ports |
 
 ---
 
-## Finally install
+## Installation
 
-1) Set password your user with `passwd`.
-2) Use comfortable !:)
+### 1. Clean System (Fresh Install)
+
+1. Generate your hardware configuration (`nixos-generate-config --root /mnt`) and remove the default `/mnt/etc/nixos/configuration.nix` (keep `hardware-configuration.nix`!).
+2. Clone this repository into `/mnt/etc/nixos`.
+3. Edit `flake.nix` to set your `userName` and `hostName`.
+4. Install NixOS:
+   ```bash
+   sudo nixos-install --flake path:/mnt/etc/nixos#nixos
+   ```
+5. Set a password for your user before or after rebooting (`passwd <username>`), then reboot:
+   ```bash
+   reboot
+   ```
+
+### 2. Existing NixOS System
+
+1. Back up your current `/etc/nixos/hardware-configuration.nix` and clone this repository into `/etc/nixos` (restoring `hardware-configuration.nix` inside it).
+2. Edit `flake.nix` to set your `userName` and `hostName`.
+3. Apply the configuration:
+   ```bash
+   sudo nixos-rebuild switch --flake path:/etc/nixos#nixos
+   ```
+4. Reboot the system:
+   ```bash
+   reboot
+   ```
+
 ---
 
+## Post-Install & Network Setup
+
+* **User password:** If you haven't set a password during installation, log in as `root` and run:
+  ```bash
+  passwd ivan-thecat # replace with your userName
+  ```
+* **Network (Ethernet / Wi-Fi):** Ethernet connects automatically via `NetworkManager`. To connect to Wi-Fi from the terminal, use `nmcli`:
+  ```bash
+  nmcli device status
+  nmcli device wifi list
+  nmcli device wifi connect "SSID" password "PASSWORD"
+  ```
+
 ---
 
-## Internet connection !!!
-
-You can connect via ethernet cabel or via Wi-Fi adapter. Ethernet cabel settings automatically. You can use Wi-Fi adapter via `nmcli`.
-
-Example:
-1) Check NM and interfaces:
-```
-sudo systemctl status NetworkManager
-nmcli device status
-nmcli general status
-```
-2) Connect to Wi-Fi:    
-```
-nmcli device wifi list
-nmcli device wifi connect "SSID" password "PASSWORD"
-```
----
-
-## Configuration
+## System Overview
 
 | Parameter | Value |
-| --- | --- |
-| **Graphical interface** | Hyprland |
-| **Boot** | GRUB2 |
-| **Max gen** | 2 Generations |
-| **Default redactor** | NEOVIM |
+| :--- | :--- |
+| **Desktop / Compositor** | Hyprland (Wayland) |
+| **Bootloader** | GRUB2 (with Windows dual-boot support) |
+| **Boot Generations Limit** | 2 generations |
+| **Default Editor** | Neovim |
+| **Dotfiles Management** | Home Manager (symlinked from `/etc/nixos/configs`) |
 
-- In system using **Home Manager**. All configs located in `/etc/nixos/configs`.
+### Configuration Paths
 
-- Home Manager config located in `/etc/nixos/home.nix`. It setting for connect Home Manager and transfer some config folders in home directory via symlinks.
+All application dotfiles live in `/etc/nixos/configs` and are automatically symlinked to `~/.config` via `home.activation.linkDotfiles` in `home.nix`:
 
-### Config system:
-| Program | Place config |
-| --- | --- |
+| Program | Repository Path |
+| :--- | :--- |
 | **Hyprland** | `/etc/nixos/configs/hypr` |
-| **NeoVim** | `/etc/nixos/configs/nvim` |
+| **Neovim** | `/etc/nixos/configs/nvim` |
 | **Kitty** | `/etc/nixos/configs/kitty` |
+| **Waybar** | `/etc/nixos/configs/waybar` |
 | **Quickshell** | `/etc/nixos/configs/quickshell-overview` |
----
-On every config file should be create symlink in `home.nix` (like hypr or nvim).
+
+> **Tip:** User packages are managed in `home.nix`, while system services, hardware rules (`udev`), and `nix-ld` are configured in `configuration.nix`.
 
 ---
 
-## System aliases
+## Shell Aliases
 
-System aliases locating in `configuration.nix`. They are need for shortcut some commands.
+Defined in `configuration.nix` for quick system management:
 
-| Alias | Description |
-| --- | --- |
-| **rebuild** | Rebuild and switch to the new system configuration |
-| **updade** | Update flake inputs and rebuild the system |
-| **build** | Test build the system configuration without switching |
-| **cls** | Fast clear console |
-| **flake** | Open `flake.nix` via **neovim** with sudo |
-| **conf** | Open `configuration.nix` file via **neovim** with sudo |
-| **home** | Open `home.nix` file via **neovim** with sudo |
-| **clean** | Clean system with garbage collector |
-| **nixd** | Open conf repository dir kind `/etc/nixos`|
-| **waybar_reload** | Refresh and update settings of waybar from config file: `/etc/nixos/configs/waybar` |
-| **waybarconf** | Open `waybar/conig.jsonc` via **neovim** |
-| **waybarstyle** | Open `waybar/style.css` via **neovim** |
----
-
-
-## Install programs
-
-We can install program in `home.nix`.
+| Alias | Command / Description |
+| :--- | :--- |
+| `rebuild` | Rebuild and switch to the new system configuration |
+| `update` | Update flake inputs and rebuild the system |
+| `build` | Test-build the configuration without switching |
+| `clean` | Run Nix garbage collector (`nix-collect-garbage`) |
+| `rollback` | Roll back to the previous NixOS generation |
+| `nixd` | Navigate to `/etc/nixos` |
+| `conf` | Open `/etc/nixos/configuration.nix` in Neovim |
+| `home` | Open `/etc/nixos/home.nix` in Neovim |
+| `flake` | Open `/etc/nixos/flake.nix` in Neovim |
+| `hypr` | Open `/etc/nixos/configs/hypr/hyprland.lua` in Neovim |
+| `waybarconf` | Open `/etc/nixos/configs/waybar/config.jsonc` in Neovim |
+| `waybarstyle` | Open `/etc/nixos/configs/waybar/style.css` in Neovim |
+| `waybar_reload` | Reload Waybar without restarting the session |
+| `cls` | Clear the terminal screen |
 
 ---
 
-## Hyprland
+## Hyprland Keybindings
 
-### Hotkeys
-|Hotkey | Description |
-| --- | --- |
+| Hotkey | Action |
+| :--- | :--- |
+| `Ctrl + Alt + T` | Open new terminal (Kitty) |
 | `Super + J` | Swap windows |
-| `Super + V` | Make window in 'windowed mode' |
-| `Ctrl + Alt + T` | Create new terminal |
-| `Ctrl + Super + Left/Right` | Swap/create workspace |
-| `Ctrl + Super + Alt + Left/Right` | Swap/create workspace with swap focus window |
-| `Super + Tab` | Open workspace menu |
+| `Super + V` | Toggle floating / windowed mode |
+| `Super + Tab` | Open workspace overview menu |
+| `Ctrl + Super + Left/Right` | Switch to previous / next workspace |
+| `Ctrl + Super + Alt + Left/Right` | Move active window to previous / next workspace |
+
 ---
 
-## Goals
+## Roadmap / TODO
 
-- [ ] Make fast change powermod via `powerprofilesctl` in batteru Waybar.
-- [ ] Fix workspace. Empty workspaces must be removed and moved.
-- [ ] Fix temperature in Waybar.
+- [ ] Add quick power profile switching via `powerprofilesctl` in the Waybar battery module.
+- [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
+- [ ] Fix CPU/sensor temperature display in Waybar.
