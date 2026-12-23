@@ -38,7 +38,7 @@
 2. Edit `flake.nix` to set your `userName` and `hostName`.
 3. Apply the configuration:
    ```bash
-   sudo nixos-rebuild switch --flake path:/etc/nixos#nixos
+   sudo nixos-rebuild switch --flake path:/mnt/etc/nixos#nixos
    ```
 4. Reboot the system:
    ```bash
@@ -66,10 +66,13 @@
 
 | Parameter | Value |
 | :--- | :--- |
-| **Desktop / Compositor** | Hyprland (Wayland) |
+| **Desktop / Compositor** | Hyprland (Wayland, launched via `start-hyprland`) |
+| **Display Manager / Greeter** | `greetd` + `tuigreet` (login & password prompt on boot/logout) |
+| **Notification Daemon & OSD** | `SwayNotificationCenter` (`swaync`) + `SwayOSD` |
 | **Bootloader** | GRUB2 (with Windows dual-boot support) |
 | **Boot Generations Limit** | 2 generations |
 | **Default Editor** | Neovim |
+| **Network Tethering Bypass** | Fixed outgoing `TTL = 65` / `Hop Limit = 65` (`sysctl` + `nftables`) |
 | **Dotfiles Management** | Home Manager (symlinked from `/etc/nixos/configs`) |
 
 ### Configuration Paths
@@ -82,9 +85,10 @@ All application dotfiles live in `/etc/nixos/configs` and are automatically syml
 | **Neovim** | `/etc/nixos/configs/nvim` |
 | **Kitty** | `/etc/nixos/configs/kitty` |
 | **Waybar** | `/etc/nixos/configs/waybar` |
+| **SwayNC (Notifications)** | `/etc/nixos/configs/swaync` |
 | **Quickshell** | `/etc/nixos/configs/quickshell-overview` |
 
-> **Tip:** User packages are managed in `home.nix`, while system services, hardware rules (`udev`), and `nix-ld` are configured in `configuration.nix`.
+> **Tip:** User packages and Home Manager services (`swayosd`, cursor themes) are managed in `home.nix`, while system services (`greetd`, `pipewire`, `bluetooth`, `power-profiles-daemon`), hardware rules (`udev`), `TTL = 65`, and `nix-ld` are configured in `configuration.nix`.
 
 ---
 
@@ -116,20 +120,28 @@ Defined in `configuration.nix` for quick system management:
 | Hotkey | Action |
 | :--- | :--- |
 | `Ctrl + Alt + T` | Open new terminal (Kitty) |
-| `Super + J` | Swap windows |
+| `Super + E` | Open file manager (Dolphin) |
+| `Super + R` | Open application launcher (`hyprlauncher`) |
+| `Super + M` | Exit Hyprland session (return to `tuigreet` login screen) |
+| `Super + J` | Swap windows (`togglesplit`) |
 | `Super + V` | Toggle floating / windowed mode |
+| `Alt + Return` | Toggle fullscreen mode |
 | `Super + Tab` | Open workspace overview menu |
+| `Super + Shift + S` | Take area screenshot to clipboard (`grim` + `slurp`) |
 | `Ctrl + Super + Left/Right` | Switch to previous / next workspace |
 | `Ctrl + Super + Alt + Left/Right` | Move active window to previous / next workspace |
-
 ---
 
 ## Roadmap / TODO
 
 - [X] Add quick power profile switching via `powerprofilesctl` in the Waybar battery module.
+- [X] Fix CPU/sensor temperature display in Waybar (`coretemp` hwmon path).
+- [X] Add peripheral button handling (volume, mic mute, brightness with `SwayOSD`).
+- [X] Add low battery warnings (`20%` notification and `5%` critical alert + screen dimming).
+- [X] Configure `SwayNotificationCenter` (`swaync`) with action buttons, grouping, and Waybar indicator.
+- [X] Configure `greetd` + `tuigreet` display manager and session logout binding (`Super + M`).
+- [X] Configure mobile tethering bypass (`TTL = 65` / `Hop Limit = 65` via `sysctl` and `nftables`).
 - [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
-- [X] Fix CPU/sensor temperature display in Waybar.
-- [X] Add peripheral button handling. 
-- [ ] Fix peripherial button 'off touchpad'
-- [X] Add "charge warning" when battery is low
-- [ ] Write app-setting that will be save config in home directory.
+- [ ] Fix peripheral button 'off touchpad' OSD notification (EC hardware-handled key).
+- [ ] Write GTK4/Libadwaita settings app (`rice-settings`) for visual & functional desktop configuration.
+
