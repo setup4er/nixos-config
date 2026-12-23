@@ -9,6 +9,7 @@
   "margin-right": 10,
 
   "modules-left": [
+    "custom/notification",
     "group/sensors"
   ],
 
@@ -44,10 +45,38 @@
   },
 
   "custom/sensors": {
+    "format": "  ",
+    "tooltip": true,
+    "tooltip-format": "Системные датчики\nНажми для раскрытия",
+    "on-click": "true"
+  },
+
+
+
+
+  "custom/sensors": {
     "format": "󰍛",
     "tooltip": true,
     "tooltip-format": "Системные датчики\nНажми для раскрытия",
     "on-click": "true"
+  },
+
+  "custom/notification": {
+    "tooltip": true,
+    "tooltip-format": "Центр уведомлений\nЛКМ: Открыть\nПКМ: Очистить все\nСКМ: Режим «Не беспокоить»",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "\uf0f3",
+      "none": "\uf0a2",
+      "dnd-notification": "\uf1f6",
+      "dnd-none": "\uf1f7"
+    },
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -C",
+    "on-click-middle": "swaync-client -d -sw",
+    "escape": true
   },
 
   "cpu": {

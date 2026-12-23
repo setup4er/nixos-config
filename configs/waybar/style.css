@@ -45,6 +45,7 @@ window#waybar {
 #pulseaudio,
 #backlight,
 #battery,
+#custom-notification,
 #tray {
     padding: 4px 9px;
     margin: 0 2px;
@@ -71,6 +72,7 @@ window#waybar {
 #bluetooth:hover,
 #pulseaudio:hover,
 #backlight:hover,
+#custom-notification:hover,
 #battery:hover {
     background: rgba(137, 171, 230, 0.14);
     color: #ffffff;
@@ -197,3 +199,12 @@ menuitem {
 menuitem:hover {
     background: #29364d;
 }
+
+#custom-notification {
+    color: #9ab8ff;
+}
+
+#custom-notification.notification {
+    color: #f0bc86;
+}
+

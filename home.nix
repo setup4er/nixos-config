@@ -30,12 +30,15 @@
         kitty # Terminal
         quickshell # Windows workspace
 
+        # Notify utilities
+        libnotify # Use for show custom notifications (ex. warning charge)
+        swaynotificationcenter
+
         # Waybar utilities
         pavucontrol
         brightnessctl
         networkmanagerapplet
         blueman
-        swayosd
         playerctl
 
         # File manager
@@ -70,11 +73,15 @@
         ln -sfn /etc/nixos/configs/nvim "${config.home.homeDirectory}/.config/nvim"
 
         ln -sfn /etc/nixos/configs/kitty "${config.home.homeDirectory}/.config/kitty"
-        
+       
         ln -sfn /etc/nixos/configs/hypr "${config.home.homeDirectory}/.config/hypr"
+       
         ln -sfn "${inputs.quickshell-overview}" "${config.home.homeDirectory}/.local/share/quickshell-overview"
         ln -sfn /etc/nixos/configs/quickshell-overview "${config.home.homeDirectory}/.config/quickshell/overview"
+
         ln -sfn /etc/nixos/configs/waybar "${config.home.homeDirectory}/.config/waybar"
+
+        ln -sfn /etc/nixos/configs/swaync "${config.home.homeDirectory}/.config/swaync"
         '';
 
 
