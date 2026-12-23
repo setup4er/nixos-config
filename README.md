@@ -131,3 +131,5 @@ Defined in `configuration.nix` for quick system management:
 - [X] Fix CPU/sensor temperature display in Waybar.
 - [X] Add peripheral button handling. 
 - [ ] Fix peripherial button 'off touchpad'
+- [ ] Add "charge warning" when battery is low
+- [ ] Write app-setting that will be save config in home directory.
