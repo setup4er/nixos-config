@@ -87,6 +87,12 @@
      pulse.enable = true;
    };
 
+    # Enable sound for power-plug/power-unplug
+    services.udev.extraRules = ''
+        SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", RUN+="${pkgs.su}/bin/su ${userName} -c 'XDG_RUNTIME_DIR=/run/user/1000 ${pkgs.pipewire}/bin/pw-play /etc/profiles/per-user/${userName}/share/sounds/ocean/stereo/power-plug.oga'"
+        SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", RUN+="${pkgs.su}/bin/su ${userName} -c 'XDG_RUNTIME_DIR=/run/user/1000 ${pkgs.pipewire}/bin/pw-play /etc/profiles/per-user/${userName}/share/sounds/ocean/stereo/power-unplug.oga'"
+      '';
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 

@@ -30,9 +30,10 @@
         kitty # Terminal
         quickshell # Windows workspace
 
-        # Notify utilities
+        # Notify utilities & Sounds
         libnotify # Use for show custom notifications (ex. warning charge)
         swaynotificationcenter
+        kdePackages.ocean-sound-theme
 
         # Waybar utilities
         pavucontrol

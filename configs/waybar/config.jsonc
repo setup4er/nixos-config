@@ -221,8 +221,9 @@
         "critical": 5
     },
     "events": {
-        "on-discharging-warning": "notify-send -u normal -i battery-low-symbolic 'Низкий заряд батареи (20%)' 'Подключите зарядное устройство'",
-        "on-discharging-critical": "brightnessctl -d intel_backlight set 20% && notify-send -u critical -i battery-caution-symbolic 'Критический заряд (5%)' 'Яркость снижена. Срочно подключите питание!'"
+        "on-discharging-warning": "pw-play /etc/profiles/per-user/ivan-thecat/share/sounds/ocean/stereo/battery-low.oga & notify-send -u normal -i battery-low-symbolic 'Низкий заряд батареи (20%)' 'Подключите зарядное устройство'",
+        "on-discharging-critical": "brightnessctl -d intel_backlight set 5% && notify-send -u critical -i battery-caution-symbolic 'Критический заряд (5%)' 'Яркость снижена до 5%. Срочно подключите питание!'",
+        "on-charging-full": "pw-play /etc/profiles/per-user/ivan-thecat/share/sounds/ocean/stereo/completion-success.oga & notify-send -u low -i battery-full-charged-symbolic 'Батарея заряжена (100%)' 'Можно отключить зарядное устройство'"    
     },
     "format": "{icon}  {capacity}%",
     "format-charging": "󰂄  {capacity}%",
