@@ -53,6 +53,15 @@
 
     # Power mode
     services.power-profiles-daemon.enable = true;
+    
+    # Safe auto-poweroff when battery is low
+    services.upower = {
+        enable = true;
+        percentageLow = 20;
+        percentageCritical = 5;
+        percentageAction = 3;
+        criticalPowerAction = "PowerOff";
+    };
 
   # Set your time zone.
   time.timeZone = "Europe/Minsk";
