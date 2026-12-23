@@ -129,4 +129,5 @@ Defined in `configuration.nix` for quick system management:
 - [ ] Add quick power profile switching via `powerprofilesctl` in the Waybar battery module.
 - [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
 - [ ] Fix CPU/sensor temperature display in Waybar.
-- [ ] Add peripheral button handling. 
+- [X] Add peripheral button handling. 
+- [ ] Fix peripherial button 'off touchpad'

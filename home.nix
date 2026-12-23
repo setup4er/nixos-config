@@ -35,6 +35,8 @@
         brightnessctl
         networkmanagerapplet
         blueman
+        swayosd
+        playerctl
 
         # File manager
         kdePackages.dolphin
@@ -54,6 +56,9 @@
         fd
         tree-sitter
    ];
+    
+    # Peripherial handling
+    services.swayosd.enable = true;
 
     # Symlinks needs for connect configs to system
 	home.activation.linkDotfiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

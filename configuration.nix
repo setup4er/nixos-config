@@ -110,20 +110,23 @@
         gcc
         tree
         docker
+        swayosd
     ];
     # Fonts packages. Here you can install font package.
     fonts.packages = with pkgs; [
         nerd-fonts.jetbrains-mono
     ];
-
-
+    
     # Flakes setup
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-      # Microcontrollers (udev rules) & Python/PlatformIO binary compatibility
       services.udev.packages = with pkgs; [
+        # Microcontrollers
         openocd
         stlink
+
+        # Waybar
+        swayosd
       ];
 
       programs.nix-ld = {
