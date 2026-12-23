@@ -126,7 +126,7 @@ Defined in `configuration.nix` for quick system management:
 
 ## Roadmap / TODO
 
-- [ ] Add quick power profile switching via `powerprofilesctl` in the Waybar battery module.
+- [X] Add quick power profile switching via `powerprofilesctl` in the Waybar battery module.
 - [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
 - [ ] Fix CPU/sensor temperature display in Waybar.
 - [X] Add peripheral button handling. 
