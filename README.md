@@ -130,6 +130,7 @@ Defined in `configuration.nix` for quick system management:
 | `Super + Shift + S` | Take area screenshot to clipboard (`grim` + `slurp`) |
 | `Ctrl + Super + Left/Right` | Switch to previous / next workspace |
 | `Ctrl + Super + Alt + Left/Right` | Move active window to previous / next workspace |
+| `Super + L` | Logout to from account and Hyprland |
 ---
 
 ## Roadmap / TODO
@@ -141,6 +142,7 @@ Defined in `configuration.nix` for quick system management:
 - [X] Configure `SwayNotificationCenter` (`swaync`) with action buttons, grouping, and Waybar indicator.
 - [X] Configure `greetd` + `tuigreet` display manager and session logout binding (`Super + M`).
 - [X] Configure mobile tethering bypass (`TTL = 65` / `Hop Limit = 65` via `sysctl` and `nftables`).
+- [X] Add logout to greeting menu. (exit from Hyprland and logout).
 - [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
 - [ ] Fix peripheral button 'off touchpad' OSD notification (EC hardware-handled key).
 - [ ] Write GTK4/Libadwaita settings app (`rice-settings`) for visual & functional desktop configuration.
