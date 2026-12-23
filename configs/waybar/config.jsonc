@@ -171,9 +171,10 @@
     },
     "scroll-step": 5,
     "tooltip": true,
-    "tooltip-format": "Устройство: {desc}\nГромкость: {volume}%",
-    "on-click": "pavucontrol",
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+
+    "on-click": "/etc/profiles/per-user/ivan-thecat/bin/pavucontrol",
+    "on-click-right": "/run/current-system/sw/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
   "backlight": {
