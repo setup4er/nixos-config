@@ -67,12 +67,14 @@
   },
 
   "temperature": {
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
     "interval": 3,
     "format": "󰔏 {temperatureC}°C",
     "critical-threshold": 80,
     "format-critical": "󰸁 {temperatureC}°C",
     "tooltip": true,
-    "tooltip-format": "Температура: {temperatureC}°C"
+    "tooltip-format": "Температура CPU: {temperatureC}°C"
   },
 
   "disk": {
