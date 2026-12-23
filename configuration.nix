@@ -94,7 +94,18 @@
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" "dialout" "plugdev"]; # Enable ‘sudo’ for the user.
    };
-  
+
+    # Entry screen
+    services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
+        user = "greeter";
+      };
+    };
+  };
+
   # Rules for users
   systemd.tmpfiles.rules = [
     "d /etc/nixos 0755 ${userName} users -"
