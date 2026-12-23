@@ -51,9 +51,6 @@
     "on-click": "true"
   },
 
-
-
-
   "custom/sensors": {
     "format": "󰍛",
     "tooltip": true,
@@ -220,10 +217,13 @@
     "interval": 10,
 
     "states": {
-        "warning": 30,
-        "critical": 15
+        "warning": 20,
+        "critical": 5
     },
-
+    "events": {
+        "on-discharging-warning": "notify-send -u normal -i battery-low-symbolic 'Низкий заряд батареи (20%)' 'Подключите зарядное устройство'",
+        "on-discharging-critical": "brightnessctl -d intel_backlight set 20% && notify-send -u critical -i battery-caution-symbolic 'Критический заряд (5%)' 'Яркость снижена. Срочно подключите питание!'"
+    },
     "format": "{icon}  {capacity}%",
     "format-charging": "󰂄  {capacity}%",
     "format-discharging": "{icon}  {capacity}%",
