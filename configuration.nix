@@ -36,6 +36,11 @@
   networking.nameservers = ["77.88.8.8" "1.1.1.1"];
   networking.networkmanager.dns = "none";
 
+    # Network TTL
+    boot.kernel.sysctl = {
+    "net.ipv4.ip_default_ttl" = 65;
+  };
+
     # Bluetooth settings
     hardware.bluetooth = {
         enable = true;
