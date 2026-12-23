@@ -135,8 +135,9 @@
     "tooltip": true,
     "tooltip-format-wifi": "Wi-Fi: {essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\nInterface: {ifname}",
     "tooltip-format-ethernet": "Ethernet\nIP: {ipaddr}\nInterface: {ifname}",
-    "on-click": "nm-connection-editor",
-    "on-click-right": "nm-connection-editor"
+    
+    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; center; size 720 480] nm-connection-editor\")'",
+    "on-click-right": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; center; size 720 480] nm-connection-editor\")'"  
   },
 
   "clock": {
@@ -177,7 +178,7 @@
     "format-connected": "󰂱 {device_alias}",
     "tooltip": true,
     "tooltip-format": "Bluetooth: {status}\nУстройство: {device_alias}",
-    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; center; size 720 480] blueman-manager\")'"
+    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; move 20 55; size 720 480] blueman-manager\")'"
   },
 
   "pulseaudio": {
@@ -199,9 +200,8 @@
     },
     "scroll-step": 5,
     "tooltip": true,
-    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
 
-    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; center; size 720 480] pavucontrol\")'",
+    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; move 100%-w-20 55; size 720 480] /etc/profiles/per-user/ivan-thecat/bin/pavucontrol\")'",
     "on-click-right": "/run/current-system/sw/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
