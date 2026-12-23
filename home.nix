@@ -59,7 +59,24 @@
         fd
         tree-sitter
    ];
-    
+  
+    # Cursor settings
+    # For change cursor you can download and unarchive cursor in '/etc/nixos/assets/cursors/*' 
+    # and change '/etc/nixos/assets/cursors/config.json
+    home.pointerCursor =
+      let
+        cursorCfg = builtins.fromJSON (builtins.readFile ./assets/cursors/cursor.json);
+        mkCursor = name: pkgs.runCommand name { } "mkdir -p $out/share/icons && cp -r ${./assets/cursors/${name}} $out/share/icons/${name}";
+      in
+      {
+        gtk.enable = true;
+        x11.enable = true;
+        hyprcursor.enable = true;
+        name = cursorCfg.name;
+        size = cursorCfg.size;
+        package = mkCursor cursorCfg.name;
+      };
+
     # Peripherial handling
     services.swayosd.enable = true;
 
