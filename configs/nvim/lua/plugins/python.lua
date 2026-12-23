@@ -50,6 +50,20 @@ return {
 
       -- Активация серверов
       vim.lsp.enable({ "pyright", "ruff" })
+    
+-- Запуск текущего Python-файла по F5 через uv run в нижнем терминале
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "python",
+  callback = function()
+    vim.keymap.set("n", "<F5>", function()
+      vim.cmd("write") -- автоматически сохраняем файл перед запуском
+      local file = vim.fn.expand("%:p")
+      vim.cmd("botright 12split | terminal uv run " .. vim.fn.shellescape(file))
+      vim.cmd("startinsert") -- сразу фокусируемся в терминале (удобно, если в коде есть input())
+    end, { buffer = true, desc = "Run Python file via uv run" })
+  end,
+})
+
 
       -- Удобные хоткеи при подключении LSP к .py файлу
       vim.api.nvim_create_autocmd("LspAttach", {
