@@ -51,6 +51,7 @@
         stlink
         esptool
         picocom
+        platformio
 
         # NEOVIM
         neovim
