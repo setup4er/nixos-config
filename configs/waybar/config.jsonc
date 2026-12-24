@@ -247,7 +247,7 @@
     ],
 
     "tooltip": true,
-    "tooltip-format": "Заряд: {capacity}%\nМощность: {power} W\nОсталось: {time}\nЛКМ: сменить режим питания",
+    "tooltip-format": "Заряд: {capacity}%\nМощность: {power} W\nОсталось: {time}\nТекущий режим:\nЛКМ: сменить режим питания",
     "on-click": "bash /etc/nixos/configs/waybar/scripts/powerprofile.sh"
   },
 
