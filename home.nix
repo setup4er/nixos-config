@@ -25,10 +25,11 @@
         slurp
         wl-clipboard
 
-        # Hyprland visual programs
+        # Hyprland programs/utils
         waybar # Taskbar
         kitty # Terminal
         quickshell # Windows workspace
+        socat
 
         # Notify utilities & Sounds
         libnotify # Use for show custom notifications (ex. warning charge)
