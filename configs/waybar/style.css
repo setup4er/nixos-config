@@ -44,7 +44,7 @@ window#waybar {
 #bluetooth,
 #pulseaudio,
 #backlight,
-#battery,
+#custom-battery,
 #custom-notification,
 #tray {
     padding: 4px 9px;
@@ -73,7 +73,7 @@ window#waybar {
 #pulseaudio:hover,
 #backlight:hover,
 #custom-notification:hover,
-#battery:hover {
+#custom-battery:hover {
     background: rgba(137, 171, 230, 0.14);
     color: #ffffff;
 }
@@ -151,21 +151,21 @@ window#waybar {
     color: #f5d69b;
 }
 
-#battery {
+#custom-battery {
     color: #a6d9b8;
 }
 
-#battery.warning {
+#custom-battery.warning {
     color: #f0bc86;
     background: rgba(240, 188, 134, 0.10);
 }
 
-#battery.critical {
+#custom-battery.critical {
     color: #ff6b81;
     background: rgba(255, 75, 100, 0.13);
 }
 
-#battery.charging {
+#custom-battery.charging {
     color: #8bd5ca;
 }
 

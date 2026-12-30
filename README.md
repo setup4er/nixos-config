@@ -144,7 +144,7 @@ Defined in `configuration.nix` for quick system management:
 - [X] Configure mobile tethering bypass (`TTL = 65` / `Hop Limit = 65` via `sysctl` and `nftables`).
 - [X] Add logout to greeting menu. (exit from Hyprland and logout).
 - [X] Add audio notifications to system.
-- [ ] Fix current powermode in waybar->battery.
+- [X] Fix current powermode in waybar->battery.
 - [ ] Fix workspace behavior so empty workspaces are automatically removed and shifted.
 - [ ] Make logout with save data active session. (setting swap file).
 - [ ] Add shrtcut buttons on desktop.

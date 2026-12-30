@@ -25,7 +25,7 @@
     "pulseaudio",
     "pulseaudio#microphone",
     "backlight",
-    "battery",
+    "custom/battery",
     "hyprland/language"
   ],
 
@@ -219,43 +219,15 @@
     "on-scroll-down": "brightnessctl set 1%-"
   },
 
-  "battery": {
-    "interval": 10,
-
-    "states": {
-        "warning": 20,
-        "critical": 5
-    },
-    "events": {
-        "on-discharging-warning": "pw-play /etc/profiles/per-user/ivan-thecat/share/sounds/ocean/stereo/battery-low.oga & notify-send -u normal -i battery-low-symbolic 'Низкий заряд батареи (20%)' 'Подключите зарядное устройство'",
-        "on-discharging-critical": "brightnessctl -d intel_backlight set 5% && notify-send -u critical -i battery-caution-symbolic 'Критический заряд (5%)' 'Яркость снижена до 5%. Срочно подключите питание!'",
-        "on-charging-full": "pw-play /etc/profiles/per-user/ivan-thecat/share/sounds/ocean/stereo/completion-success.oga & notify-send -u low -i battery-full-charged-symbolic 'Батарея заряжена (100%)' 'Можно отключить зарядное устройство'"    
-    },
-    "format": "{icon}  {capacity}%",
-    "format-charging": "󰂄  {capacity}%",
-    "format-discharging": "{icon}  {capacity}%",
-    "format-full": "󰁹  {capacity}%",
-
-    "format-alt": "{icon}  {time}",
-
-    "format-icons": [
-        "󰂎",
-        "󰁺",
-        "󰁻",
-        "󰁼",
-        "󰁽",
-        "󰁾",
-        "󰁿",
-        "󰂀",
-        "󰂁",
-        "󰂂",
-        "󰁹"
-    ],
-
+  "custom/battery": {
+    "exec": "bash /etc/nixos/configs/waybar/scripts/battery.sh",
+    "interval": 5,
+    "return-type": "json",
     "tooltip": true,
-    "tooltip-format": "Заряд: {capacity}%\nМощность: {power} W\nОсталось: {time}\nТекущий режим:\nЛКМ: сменить режим питания",
-    "on-click": "bash /etc/nixos/configs/waybar/scripts/powerprofile.sh"
+    "on-click": "bash /etc/nixos/configs/waybar/scripts/powerprofile.sh && pkill -SIGRTMIN+9 waybar",
+    "signal": 9
   },
+
 
   "tray": {
     "icon-size": 20,
