@@ -323,7 +323,7 @@ hl.bind("ALT + Return", hl.dsp.window.fullscreen({ mode = 0 }))
 hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume raise"),      { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("swayosd-client --output-volume lower"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),{ locked = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd([[sh -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && swayosd-client --input-volume +0']]), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd([[sh -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; MUTE=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo 1 || echo 0); for id in $(wpctl status | awk "/Sources:/,/Filters:/ {if (\$0 ~ /[0-9]+\\./) {gsub(/[^0-9]/, \"\", \$2); print \$2}}"); do wpctl set-mute "$id" "$MUTE"; done; swayosd-client --input-volume +0']]), { locked = true })
 
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd([[sh -c 'pct=$(brightnessctl -m -e4 -n1 set +5% | cut -d, -f4 | tr -d %); swayosd-client --custom-progress "$(awk "BEGIN {print $pct/100}")" --custom-icon display-brightness-symbolic']]), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd([[sh -c 'pct=$(brightnessctl -m -e4 -n1 set 5%- | cut -d, -f4 | tr -d %); swayosd-client --custom-progress "$(awk "BEGIN {print $pct/100}")" --custom-icon display-brightness-symbolic']]), { locked = true, repeating = true })

@@ -10,6 +10,7 @@
 
   "modules-left": [
     "custom/notification",
+    "tray",
     "group/sensors"
   ],
 
@@ -24,7 +25,6 @@
     "pulseaudio",
     "backlight",
     "battery",
-    "tray",
     "hyprland/language"
   ],
 

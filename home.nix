@@ -9,12 +9,12 @@
     home.packages = with pkgs; [
         # Apps
         telegram-desktop
-        discord
         google-chrome
         lm_sensors
         inputs.freesm.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
         vscode
-        
+        vesktop
+
         # Languages & toolchains
         uv
         jdk21
