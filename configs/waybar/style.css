@@ -142,7 +142,8 @@ window#waybar {
     color: #c3a6ff;
 }
 
-#pulseaudio.muted {
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
     color: #777f91;
 }
 

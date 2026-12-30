@@ -151,3 +151,4 @@ Defined in `configuration.nix` for quick system management:
 - [ ] Fix peripheral button 'off touchpad' OSD notification (EC hardware-handled key).
 - [ ] Write GTK4/Libadwaita settings app (`rice-settings`) for visual & functional desktop configuration.
 - [X] Fix Mic mute keybind
+- [X] Add mic panel to waybar

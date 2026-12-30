@@ -23,6 +23,7 @@
     "network",
     "bluetooth",
     "pulseaudio",
+    "pulseaudio#microphone",
     "backlight",
     "battery",
     "hyprland/language"
@@ -42,13 +43,6 @@
       "temperature",
       "disk"
     ]
-  },
-
-  "custom/sensors": {
-    "format": "  ",
-    "tooltip": true,
-    "tooltip-format": "Системные датчики\nНажми для раскрытия",
-    "on-click": "true"
   },
 
   "custom/sensors": {
@@ -203,6 +197,18 @@
 
     "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; move 100%-w-20 55; size 720 480] /etc/profiles/per-user/ivan-thecat/bin/pavucontrol\")'",
     "on-click-right": "/run/current-system/sw/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍮 {volume}%",
+    "format-source-muted": "󰍭 Muted",
+    "scroll-step": 5,
+    "tooltip": true,
+    "tooltip-format": "Микрофон: {source_desc}\nГромкость: {source_volume}%\nЛКМ: Микшер | ПКМ: Вкл/Выкл все микрофоны",
+    "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"[float; move 100%-w-20 55; size 720 480] /etc/profiles/per-user/ivan-thecat/bin/pavucontrol -t 4\")'",
+    "on-click-right": "sh -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; MUTE=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo 1 || echo 0); for id in $(wpctl status | awk \"/Sources:/,/Filters:/ {if (\\$0 ~ /[0-9]+\\./) {gsub(/[^0-9]/, \\\"\\\", \\$2); print \\$2}}\"); do wpctl set-mute \"$id\" \"$MUTE\"; done'",
+    "on-scroll-up": "/run/current-system/sw/bin/wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
+    "on-scroll-down": "/run/current-system/sw/bin/wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
   },
 
   "backlight": {
